@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CRM Release Pipeline — Interactive Simulation</title>
+<meta name="claude:search" content="An interactive release pipeline diagram for a simulated CRM, showing one build moving through requirements, development, QA, UAT and production. Click each step to see tests, scenarios, audit trails, an SDLC lesson and a prompt to try; press Play to animate the release. Also a learning path for the software development lifecycle.">
 <style>
 .viz-root{color-scheme:light;--surface-1:#fff;--page:#f9f9f9;--text-primary:#191919;--text-secondary:#666;--grid:#e7e7e7;
  --accent:#257de0;--accent-soft:#cce3fd;--good:#0aac23;--good-text:#006c10;--warning:#fbb315;--critical:#dc3c3d;
@@ -84,7 +85,6 @@ details{border:1px solid var(--grid);border-radius:8px;margin:6px 0;padding:6px 
     <button id="prev" title="Previous step (←)">◀ Prev</button>
     <button id="play" aria-pressed="false" title="Play the release (space)">▶ Play release</button>
     <button id="next" title="Next step (→)">Next ▶</button>
-    <button id="theme" title="Toggle light/dark">Light / dark</button>
   </div>
 </header>
 <div class="tabs" role="tablist">
@@ -216,13 +216,12 @@ function play(){
   select(current+1);
 }
 document.addEventListener("click", e => {
-  const n = e.target.closest(".node"); if (n){ if (timer) play(); select(+n.dataset.i); }
-  const c = e.target.closest(".copy"); if (c){ navigator.clipboard?.writeText(c.dataset.copy); c.textContent="Copied"; setTimeout(()=>c.textContent="Copy",1200); }
+  const n = e.target.closest(".node"); if (n){ if (timer) play(); select(+n.dataset.i); if (matchMedia("(max-width:1000px)").matches) $("#panel").scrollIntoView({behavior:"smooth", block:"start"}); }
+  const c = e.target.closest(".copy"); if (c){ Promise.resolve(navigator.clipboard?.writeText(c.dataset.copy)).then(()=>{c.textContent="Copied";},()=>{c.textContent="Select the text to copy";}).finally(()=>setTimeout(()=>c.textContent="Copy",1500)); }
   const t = e.target.closest(".tab"); if (t){ document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected", x===t));
     $("#pipeline").style.display = t.dataset.tab==="pipeline"?"":"none"; $("#learning").classList.toggle("on", t.dataset.tab==="learning"); }
 });
 $("#prev").onclick = () => select(current-1); $("#next").onclick = () => select(current+1); $("#play").onclick = play;
-$("#theme").onclick = () => { const r=document.documentElement; const dark = r.dataset.theme ? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches; r.dataset.theme = dark?"light":"dark"; };
 document.addEventListener("keydown", e => { if (e.target.closest("input,textarea")) return;
   if (e.key==="ArrowRight") select(current+1); else if (e.key==="ArrowLeft") select(current-1); else if (e.key===" "){ e.preventDefault(); play(); } });
 const tip = $("#tip");
