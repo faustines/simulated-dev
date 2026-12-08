@@ -1,0 +1,1851 @@
+{
+ "date": "2026-12-08",
+ "levels": {
+  "unit": {
+   "level": "unit",
+   "available": true,
+   "total": 71,
+   "passed": 71,
+   "failed": 0,
+   "skipped": 0,
+   "tests": [
+    {
+     "name": "test_FR_LEAD_001_valid_lead_is_saved_as_new",
+     "file": "tests.unit.test_leads",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-LEAD-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_LEAD_001_missing_required_field_is_rejected[last_name]",
+     "file": "tests.unit.test_leads",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-LEAD-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_LEAD_001_missing_required_field_is_rejected[company]",
+     "file": "tests.unit.test_leads",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-LEAD-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_LEAD_001_missing_required_field_is_rejected[email]",
+     "file": "tests.unit.test_leads",
+     "outcome": "passed",
+     "time": 0.004,
+     "frs": [
+      "FR-LEAD-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_LEAD_001_unknown_source_is_rejected",
+     "file": "tests.unit.test_leads",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-LEAD-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_LEAD_002_duplicate_open_lead_is_case_insensitive",
+     "file": "tests.unit.test_leads",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-LEAD-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_LEAD_002_disqualified_lead_can_re_engage",
+     "file": "tests.unit.test_leads",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-LEAD-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_LEAD_003_scoring_examples_from_requirement",
+     "file": "tests.unit.test_leads",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-LEAD-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_LEAD_003_rescored_when_scoring_fields_change",
+     "file": "tests.unit.test_leads",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-LEAD-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_LEAD_004_round_robin_within_region",
+     "file": "tests.unit.test_leads",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-LEAD-004"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_LEAD_004_region_without_reps_goes_to_unassigned",
+     "file": "tests.unit.test_leads",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-LEAD-004"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_LEAD_005_cannot_qualify_a_new_lead_directly",
+     "file": "tests.unit.test_leads",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-LEAD-005"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_LEAD_005_disqualify_requires_reason",
+     "file": "tests.unit.test_leads",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-LEAD-005"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_LEAD_006_conversion_creates_account_contact_opportunity",
+     "file": "tests.unit.test_leads",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-LEAD-006"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_LEAD_006_matches_existing_account_case_insensitively",
+     "file": "tests.unit.test_leads",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-LEAD-006"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_LEAD_006_only_qualified_leads_convert",
+     "file": "tests.unit.test_leads",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-LEAD-006"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_OPP_001_probability_follows_stage",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-OPP-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_OPP_002_cannot_skip_stages",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-OPP-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_OPP_002_solution_needs_amount_and_proposal_needs_quote",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-OPP-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_OPP_002_closed_won_only_through_quote",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-OPP-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_OPP_003_close_lost_needs_valid_reason",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-OPP-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_OPP_004_expected_revenue_and_pipeline",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-OPP-004"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_OPP_005_invalid_type_rejected",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-OPP-005"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_001_inactive_product_cannot_be_quoted",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_002_volume_tiers[50-600.00]",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_002_volume_tiers[99-600.00]",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_002_volume_tiers[100-540.00]",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_002_volume_tiers[499-540.00]",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_002_volume_tiers[500-480.00]",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_002_tiers_do_not_apply_to_per_org_products",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_003_approval_thresholds[0-None]",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_003_approval_thresholds[15-None]",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_003_approval_thresholds[15.01-SalesManager]",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_003_approval_thresholds[30-SalesManager]",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_003_approval_thresholds[30.5-VPSales]",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_003_approval_thresholds[50-VPSales]",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_003_discount_over_50_refused",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_004_bundle_expands_with_bundle_discount",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-004"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_005_term_pricing_and_multi_year_discount",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-005"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_005_only_12_24_36_month_terms",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-CPQ-005"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_006_analytics_requires_platform_and_fits_seats",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-006"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CPQ_007_proration_example",
+     "file": "tests.unit.test_opportunities_cpq",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CPQ-007"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_QUOTE_001_versions_and_primary",
+     "file": "tests.unit.test_quotes_contracts",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-QUOTE-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_QUOTE_001_closed_opportunity_cannot_be_quoted",
+     "file": "tests.unit.test_quotes_contracts",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-QUOTE-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_QUOTE_002_totals_and_opportunity_amount",
+     "file": "tests.unit.test_quotes_contracts",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-QUOTE-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_QUOTE_003_manager_tier_and_rep_cannot_approve",
+     "file": "tests.unit.test_quotes_contracts",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-QUOTE-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_QUOTE_003_reject_and_edit_resets_to_draft",
+     "file": "tests.unit.test_quotes_contracts",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-QUOTE-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_QUOTE_004_expired_quote_cannot_be_accepted",
+     "file": "tests.unit.test_quotes_contracts",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-QUOTE-004"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_QUOTE_005_accept_requires_approved_primary",
+     "file": "tests.unit.test_quotes_contracts",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-QUOTE-005"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_QUOTE_006_document_contains_key_fields",
+     "file": "tests.unit.test_quotes_contracts",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-QUOTE-006"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CON_001_contract_dates_and_value",
+     "file": "tests.unit.test_quotes_contracts",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CON-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CON_002_subscriptions_and_assets",
+     "file": "tests.unit.test_quotes_contracts",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CON-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CON_003_arr_and_mrr",
+     "file": "tests.unit.test_quotes_contracts",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CON-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CON_004_expansion_is_prorated_and_co_termed",
+     "file": "tests.unit.test_quotes_contracts",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-CON-004"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_REN_001_renewal_opportunity_created_90_days_before_end",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-REN-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_REN_002_only_one_renewal_per_contract",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-REN-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_REN_003_uplift_range_and_lines",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-REN-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_REN_004_churn_risk_example",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-REN-004"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_REN_005_renewal_creates_next_contract",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-REN-005"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_REN_006_auto_renew_vs_expire",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-REN-006"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_TERM_001_request_needs_reason_and_role",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-TERM-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_TERM_002_notice_period_example",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-TERM-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_TERM_003_fee_and_credit",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-TERM-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_TERM_004_and_005_termination_completes_and_records_churn",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-TERM-004"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_TERM_006_retention_task_and_withdraw",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-TERM-006"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_AUD_001_every_change_is_audited_and_immutable",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-AUD-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_AUD_002_marketing_cannot_quote",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-AUD-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_MIG_001_promotion_only_to_next_env_after_gate",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-MIG-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_MIG_002_migration_reconciles_and_rejects_bad_rows",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-MIG-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_MIG_003_masking_outside_production",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-MIG-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_MIG_004_second_run_inserts_nothing",
+     "file": "tests.unit.test_renewal_termination_audit_migration",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-MIG-004"
+     ],
+     "message": ""
+    }
+   ]
+  },
+  "sit": {
+   "level": "sit",
+   "available": true,
+   "total": 8,
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0,
+   "tests": [
+    {
+     "name": "test_FR_QUOTE_002_quote_edits_flow_into_opportunity_amount",
+     "file": "tests.sit.test_integration",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-QUOTE-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_OPP_002_negotiation_requires_approved_primary_quote",
+     "file": "tests.sit.test_integration",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-OPP-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_CON_001_quote_acceptance_creates_contract_subscriptions_assets",
+     "file": "tests.sit.test_integration",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-CON-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_REN_003_renewal_quote_mirrors_active_subscriptions_after_expansion",
+     "file": "tests.sit.test_integration",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-REN-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_TERM_004_termination_closes_open_renewal_as_churn",
+     "file": "tests.sit.test_integration",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-TERM-004"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_REN_006_terminated_contract_is_not_auto_renewed",
+     "file": "tests.sit.test_integration",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-REN-006"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_MIG_002_migrated_contracts_feed_renewal_job",
+     "file": "tests.sit.test_integration",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-MIG-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_AUD_001_audit_filters_by_entity",
+     "file": "tests.sit.test_integration",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-AUD-001"
+     ],
+     "message": ""
+    }
+   ]
+  },
+  "e2e": {
+   "level": "e2e",
+   "available": true,
+   "total": 14,
+   "passed": 14,
+   "failed": 0,
+   "skipped": 0,
+   "tests": [
+    {
+     "name": "test_FR_AUD_001_every_scenario_runs_without_defects[new_business_manager_approval]",
+     "file": "tests.e2e.test_lifecycle",
+     "outcome": "passed",
+     "time": 0.002,
+     "frs": [
+      "FR-AUD-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_AUD_001_every_scenario_runs_without_defects[enterprise_bundle_vp_approval]",
+     "file": "tests.e2e.test_lifecycle",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-AUD-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_AUD_001_every_scenario_runs_without_defects[lost_and_disqualified]",
+     "file": "tests.e2e.test_lifecycle",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-AUD-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_AUD_001_every_scenario_runs_without_defects[quote_expiry]",
+     "file": "tests.e2e.test_lifecycle",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-AUD-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_AUD_001_every_scenario_runs_without_defects[mid_term_expansion]",
+     "file": "tests.e2e.test_lifecycle",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-AUD-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_AUD_001_every_scenario_runs_without_defects[renewal_with_uplift]",
+     "file": "tests.e2e.test_lifecycle",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-AUD-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_AUD_001_every_scenario_runs_without_defects[auto_renew_and_expiry]",
+     "file": "tests.e2e.test_lifecycle",
+     "outcome": "passed",
+     "time": 0.002,
+     "frs": [
+      "FR-AUD-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_AUD_001_every_scenario_runs_without_defects[termination_with_fee]",
+     "file": "tests.e2e.test_lifecycle",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-AUD-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_AUD_001_every_scenario_runs_without_defects[retention_save]",
+     "file": "tests.e2e.test_lifecycle",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-AUD-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_LEAD_001_to_FR_CON_003_lead_to_contract",
+     "file": "tests.e2e.test_lifecycle",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-LEAD-001",
+      "FR-CON-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_REN_005_contract_to_renewal",
+     "file": "tests.e2e.test_lifecycle",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-REN-005"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_TERM_005_contract_to_termination_and_churn",
+     "file": "tests.e2e.test_lifecycle",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-TERM-005"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_REN_006_auto_renew_and_expiry",
+     "file": "tests.e2e.test_lifecycle",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-REN-006"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_FR_REN_001_cutover_runs_daily_job",
+     "file": "tests.e2e.test_lifecycle",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-REN-001"
+     ],
+     "message": ""
+    }
+   ]
+  },
+  "uat": {
+   "level": "uat",
+   "available": true,
+   "total": 9,
+   "passed": 9,
+   "failed": 0,
+   "skipped": 0,
+   "tests": [
+    {
+     "name": "test_persona_accepts[FR_LEAD_003_maya]",
+     "file": "tests.uat.test_personas",
+     "outcome": "passed",
+     "time": 0.002,
+     "frs": [
+      "FR-LEAD-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_persona_accepts[FR_LEAD_006_raj]",
+     "file": "tests.uat.test_personas",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-LEAD-006"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_persona_accepts[FR_LEAD_004_ana]",
+     "file": "tests.uat.test_personas",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [
+      "FR-LEAD-004"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_persona_accepts[FR_CPQ_003_elena]",
+     "file": "tests.uat.test_personas",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-CPQ-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_persona_accepts[FR_OPP_004_victor]",
+     "file": "tests.uat.test_personas",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-OPP-004"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_persona_accepts[FR_REN_001_sam]",
+     "file": "tests.uat.test_personas",
+     "outcome": "passed",
+     "time": 0.002,
+     "frs": [
+      "FR-REN-001"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_persona_accepts[FR_TERM_003_fatima]",
+     "file": "tests.uat.test_personas",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-TERM-003"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_persona_accepts[FR_MIG_002_grace]",
+     "file": "tests.uat.test_personas",
+     "outcome": "passed",
+     "time": 0.001,
+     "frs": [
+      "FR-MIG-002"
+     ],
+     "message": ""
+    },
+    {
+     "name": "test_every_persona_has_a_uat_script",
+     "file": "tests.uat.test_personas",
+     "outcome": "passed",
+     "time": 0.0,
+     "frs": [],
+     "message": ""
+    }
+   ]
+  }
+ },
+ "matrix": {
+  "FR-LEAD-001": {
+   "title": "Lead capture",
+   "modules": [
+    "crm/leads.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_LEAD_001_valid_lead_is_saved_as_new",
+     "test_FR_LEAD_001_missing_required_field_is_rejected[last_name]",
+     "test_FR_LEAD_001_missing_required_field_is_rejected[company]",
+     "test_FR_LEAD_001_missing_required_field_is_rejected[email]",
+     "test_FR_LEAD_001_unknown_source_is_rejected"
+    ],
+    "sit": [],
+    "e2e": [
+     "test_FR_LEAD_001_to_FR_CON_003_lead_to_contract"
+    ],
+    "uat": []
+   }
+  },
+  "FR-LEAD-002": {
+   "title": "Duplicate detection",
+   "modules": [
+    "crm/leads.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_LEAD_002_duplicate_open_lead_is_case_insensitive",
+     "test_FR_LEAD_002_disqualified_lead_can_re_engage"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-LEAD-003": {
+   "title": "Lead scoring and grade",
+   "modules": [
+    "crm/leads.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_LEAD_003_scoring_examples_from_requirement",
+     "test_FR_LEAD_003_rescored_when_scoring_fields_change"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": [
+     "test_persona_accepts[FR_LEAD_003_maya]"
+    ]
+   }
+  },
+  "FR-LEAD-004": {
+   "title": "Territory routing (round robin)",
+   "modules": [
+    "crm/leads.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_LEAD_004_round_robin_within_region",
+     "test_FR_LEAD_004_region_without_reps_goes_to_unassigned"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": [
+     "test_persona_accepts[FR_LEAD_004_ana]"
+    ]
+   }
+  },
+  "FR-LEAD-005": {
+   "title": "Qualification",
+   "modules": [
+    "crm/leads.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_LEAD_005_cannot_qualify_a_new_lead_directly",
+     "test_FR_LEAD_005_disqualify_requires_reason"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-LEAD-006": {
+   "title": "Lead conversion",
+   "modules": [
+    "crm/leads.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_LEAD_006_conversion_creates_account_contact_opportunity",
+     "test_FR_LEAD_006_matches_existing_account_case_insensitively",
+     "test_FR_LEAD_006_only_qualified_leads_convert"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": [
+     "test_persona_accepts[FR_LEAD_006_raj]"
+    ]
+   }
+  },
+  "FR-OPP-001": {
+   "title": "Stages and probability",
+   "modules": [
+    "crm/opportunities.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_OPP_001_probability_follows_stage"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-OPP-002": {
+   "title": "Stage gates",
+   "modules": [
+    "crm/opportunities.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_OPP_002_cannot_skip_stages",
+     "test_FR_OPP_002_solution_needs_amount_and_proposal_needs_quote",
+     "test_FR_OPP_002_closed_won_only_through_quote"
+    ],
+    "sit": [
+     "test_FR_OPP_002_negotiation_requires_approved_primary_quote"
+    ],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-OPP-003": {
+   "title": "Loss reasons",
+   "modules": [
+    "crm/opportunities.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_OPP_003_close_lost_needs_valid_reason"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-OPP-004": {
+   "title": "Pipeline and expected revenue",
+   "modules": [
+    "crm/opportunities.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_OPP_004_expected_revenue_and_pipeline"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": [
+     "test_persona_accepts[FR_OPP_004_victor]"
+    ]
+   }
+  },
+  "FR-OPP-005": {
+   "title": "Opportunity types",
+   "modules": [
+    "crm/opportunities.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_OPP_005_invalid_type_rejected"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-CPQ-001": {
+   "title": "Product catalog",
+   "modules": [
+    "crm/cpq.py",
+    "crm/quotes.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_CPQ_001_inactive_product_cannot_be_quoted"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-CPQ-002": {
+   "title": "Volume tiers",
+   "modules": [
+    "crm/cpq.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_CPQ_002_volume_tiers[50-600.00]",
+     "test_FR_CPQ_002_volume_tiers[99-600.00]",
+     "test_FR_CPQ_002_volume_tiers[100-540.00]",
+     "test_FR_CPQ_002_volume_tiers[499-540.00]",
+     "test_FR_CPQ_002_volume_tiers[500-480.00]",
+     "test_FR_CPQ_002_tiers_do_not_apply_to_per_org_products"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-CPQ-003": {
+   "title": "Discount approval thresholds",
+   "modules": [
+    "crm/cpq.py",
+    "crm/quotes.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_CPQ_003_approval_thresholds[0-None]",
+     "test_FR_CPQ_003_approval_thresholds[15-None]",
+     "test_FR_CPQ_003_approval_thresholds[15.01-SalesManager]",
+     "test_FR_CPQ_003_approval_thresholds[30-SalesManager]",
+     "test_FR_CPQ_003_approval_thresholds[30.5-VPSales]",
+     "test_FR_CPQ_003_approval_thresholds[50-VPSales]",
+     "test_FR_CPQ_003_discount_over_50_refused"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": [
+     "test_persona_accepts[FR_CPQ_003_elena]"
+    ]
+   }
+  },
+  "FR-CPQ-004": {
+   "title": "Bundles",
+   "modules": [
+    "crm/cpq.py",
+    "crm/quotes.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_CPQ_004_bundle_expands_with_bundle_discount"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-CPQ-005": {
+   "title": "Term pricing",
+   "modules": [
+    "crm/cpq.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_CPQ_005_term_pricing_and_multi_year_discount",
+     "test_FR_CPQ_005_only_12_24_36_month_terms"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-CPQ-006": {
+   "title": "Product rules (dependencies)",
+   "modules": [
+    "crm/cpq.py",
+    "crm/quotes.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_CPQ_006_analytics_requires_platform_and_fits_seats"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-CPQ-007": {
+   "title": "Proration (co-termination)",
+   "modules": [
+    "crm/contracts.py",
+    "crm/cpq.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_CPQ_007_proration_example"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-QUOTE-001": {
+   "title": "Quote versions and primary quote",
+   "modules": [
+    "crm/quotes.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_QUOTE_001_versions_and_primary",
+     "test_FR_QUOTE_001_closed_opportunity_cannot_be_quoted"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-QUOTE-002": {
+   "title": "Quote totals",
+   "modules": [
+    "crm/cpq.py",
+    "crm/quotes.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_QUOTE_002_totals_and_opportunity_amount"
+    ],
+    "sit": [
+     "test_FR_QUOTE_002_quote_edits_flow_into_opportunity_amount"
+    ],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-QUOTE-003": {
+   "title": "Approval workflow",
+   "modules": [
+    "crm/quotes.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_QUOTE_003_manager_tier_and_rep_cannot_approve",
+     "test_FR_QUOTE_003_reject_and_edit_resets_to_draft"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-QUOTE-004": {
+   "title": "Expiry",
+   "modules": [
+    "crm/quotes.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_QUOTE_004_expired_quote_cannot_be_accepted"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-QUOTE-005": {
+   "title": "Customer acceptance (Closed Won)",
+   "modules": [
+    "crm/opportunities.py",
+    "crm/quotes.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_QUOTE_005_accept_requires_approved_primary"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-QUOTE-006": {
+   "title": "Quote document",
+   "modules": [
+    "crm/quotes.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_QUOTE_006_document_contains_key_fields"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-CON-001": {
+   "title": "Contract creation",
+   "modules": [
+    "crm/contracts.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_CON_001_contract_dates_and_value"
+    ],
+    "sit": [
+     "test_FR_CON_001_quote_acceptance_creates_contract_subscriptions_assets"
+    ],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-CON-002": {
+   "title": "Subscriptions and assets",
+   "modules": [
+    "crm/contracts.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_CON_002_subscriptions_and_assets"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-CON-003": {
+   "title": "ARR",
+   "modules": [
+    "crm/contracts.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_CON_003_arr_and_mrr"
+    ],
+    "sit": [],
+    "e2e": [
+     "test_FR_LEAD_001_to_FR_CON_003_lead_to_contract"
+    ],
+    "uat": []
+   }
+  },
+  "FR-CON-004": {
+   "title": "Mid-term expansion",
+   "modules": [
+    "crm/contracts.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_CON_004_expansion_is_prorated_and_co_termed"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-REN-001": {
+   "title": "Renewal opportunity creation",
+   "modules": [
+    "crm/renewals.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_REN_001_renewal_opportunity_created_90_days_before_end"
+    ],
+    "sit": [],
+    "e2e": [
+     "test_FR_REN_001_cutover_runs_daily_job"
+    ],
+    "uat": [
+     "test_persona_accepts[FR_REN_001_sam]"
+    ]
+   }
+  },
+  "FR-REN-002": {
+   "title": "One renewal per contract",
+   "modules": [
+    "crm/renewals.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_REN_002_only_one_renewal_per_contract"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-REN-003": {
+   "title": "Renewal quote with uplift",
+   "modules": [
+    "crm/quotes.py",
+    "crm/renewals.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_REN_003_uplift_range_and_lines"
+    ],
+    "sit": [
+     "test_FR_REN_003_renewal_quote_mirrors_active_subscriptions_after_expansion"
+    ],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-REN-004": {
+   "title": "Churn risk score",
+   "modules": [
+    "crm/renewals.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_REN_004_churn_risk_example"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-REN-005": {
+   "title": "Renewal acceptance",
+   "modules": [
+    "crm/renewals.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_REN_005_renewal_creates_next_contract"
+    ],
+    "sit": [],
+    "e2e": [
+     "test_FR_REN_005_contract_to_renewal"
+    ],
+    "uat": []
+   }
+  },
+  "FR-REN-006": {
+   "title": "Auto-renew (evergreen)",
+   "modules": [
+    "crm/renewals.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_REN_006_auto_renew_vs_expire"
+    ],
+    "sit": [
+     "test_FR_REN_006_terminated_contract_is_not_auto_renewed"
+    ],
+    "e2e": [
+     "test_FR_REN_006_auto_renew_and_expiry"
+    ],
+    "uat": []
+   }
+  },
+  "FR-TERM-001": {
+   "title": "Termination request",
+   "modules": [
+    "crm/terminations.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_TERM_001_request_needs_reason_and_role"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-TERM-002": {
+   "title": "Notice period",
+   "modules": [
+    "crm/terminations.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_TERM_002_notice_period_example"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-TERM-003": {
+   "title": "Early termination fee and credit",
+   "modules": [
+    "crm/terminations.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_TERM_003_fee_and_credit"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": [
+     "test_persona_accepts[FR_TERM_003_fatima]"
+    ]
+   }
+  },
+  "FR-TERM-004": {
+   "title": "Termination takes effect",
+   "modules": [
+    "crm/terminations.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_TERM_004_and_005_termination_completes_and_records_churn"
+    ],
+    "sit": [
+     "test_FR_TERM_004_termination_closes_open_renewal_as_churn"
+    ],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-TERM-005": {
+   "title": "Churn record",
+   "modules": [
+    "crm/terminations.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [],
+    "sit": [],
+    "e2e": [
+     "test_FR_TERM_005_contract_to_termination_and_churn"
+    ],
+    "uat": []
+   }
+  },
+  "FR-TERM-006": {
+   "title": "Retention save",
+   "modules": [
+    "crm/terminations.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_TERM_006_retention_task_and_withdraw"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-AUD-001": {
+   "title": "Audit trail",
+   "modules": [
+    "crm/audit.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_AUD_001_every_change_is_audited_and_immutable"
+    ],
+    "sit": [
+     "test_FR_AUD_001_audit_filters_by_entity"
+    ],
+    "e2e": [
+     "test_FR_AUD_001_every_scenario_runs_without_defects[new_business_manager_approval]",
+     "test_FR_AUD_001_every_scenario_runs_without_defects[enterprise_bundle_vp_approval]",
+     "test_FR_AUD_001_every_scenario_runs_without_defects[lost_and_disqualified]",
+     "test_FR_AUD_001_every_scenario_runs_without_defects[quote_expiry]",
+     "test_FR_AUD_001_every_scenario_runs_without_defects[mid_term_expansion]",
+     "test_FR_AUD_001_every_scenario_runs_without_defects[renewal_with_uplift]",
+     "test_FR_AUD_001_every_scenario_runs_without_defects[auto_renew_and_expiry]",
+     "test_FR_AUD_001_every_scenario_runs_without_defects[termination_with_fee]",
+     "test_FR_AUD_001_every_scenario_runs_without_defects[retention_save]"
+    ],
+    "uat": []
+   }
+  },
+  "FR-AUD-002": {
+   "title": "Roles and permissions",
+   "modules": [
+    "crm/quotes.py",
+    "crm/security.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_AUD_002_marketing_cannot_quote"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-MIG-001": {
+   "title": "Environment promotion",
+   "modules": [
+    "crm/environments.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_MIG_001_promotion_only_to_next_env_after_gate"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-MIG-002": {
+   "title": "Legacy data migration and reconciliation",
+   "modules": [
+    "crm/migration.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_MIG_002_migration_reconciles_and_rejects_bad_rows"
+    ],
+    "sit": [
+     "test_FR_MIG_002_migrated_contracts_feed_renewal_job"
+    ],
+    "e2e": [],
+    "uat": [
+     "test_persona_accepts[FR_MIG_002_grace]"
+    ]
+   }
+  },
+  "FR-MIG-003": {
+   "title": "PII masking outside production",
+   "modules": [
+    "crm/migration.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_MIG_003_masking_outside_production"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  },
+  "FR-MIG-004": {
+   "title": "Idempotent re-run",
+   "modules": [
+    "crm/migration.py"
+   ],
+   "status": "passing",
+   "tests": {
+    "unit": [
+     "test_FR_MIG_004_second_run_inserts_nothing"
+    ],
+    "sit": [],
+    "e2e": [],
+    "uat": []
+   }
+  }
+ },
+ "totals": {
+  "tests": 102,
+  "passed": 102,
+  "failed": 0,
+  "frs": 46,
+  "frs_covered": 46,
+  "coverage_pct": 100.0
+ }
+}
