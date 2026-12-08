@@ -71,7 +71,99 @@ details{border:1px solid var(--grid);border-radius:8px;margin:6px 0;padding:6px 
 .lp-card{background:var(--surface-1);border:1px solid var(--grid);border-radius:12px;padding:14px}
 .lp-card h3{margin:0 0 6px;font-size:15px} .lp-card ol,.lp-card ul{margin:6px 0;padding-left:20px}
 #tip{position:fixed;pointer-events:none;background:var(--text-primary);color:var(--surface-1);padding:4px 8px;border-radius:6px;font-size:12px;display:none;max-width:320px;z-index:10}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- visual walkthroughs ---- */
+.viz-root{--serious:#f18a59;--neutral:#b5b5b5}
+.vis{margin:6px 0 4px}
+.vis h5{margin:12px 0 6px;font-size:12px;color:var(--text-secondary);font-weight:600}
+.mrow{display:grid;grid-template-columns:minmax(64px,max-content) minmax(0,1fr) max-content;gap:8px;align-items:center;padding:3px 0;font-size:12px}
+.mtrack{height:10px;background:var(--accent-soft);border-radius:4px;overflow:hidden;display:flex;gap:2px}
+.mfill{height:100%;background:var(--accent);border-radius:4px}
+.seg{height:100%} .seg:first-child{border-radius:4px 0 0 4px} .seg:last-child{border-radius:0 4px 4px 0} .seg:only-child{border-radius:4px}
+.seg.ins{background:var(--good)} .seg.skp{background:var(--neutral)} .seg.rej{background:var(--critical)}
+.fig{font-variant-numeric:tabular-nums;text-align:right}
+.keyrow{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--text-secondary);margin:4px 0}
+.key{display:inline-flex;gap:4px;align-items:center} .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.tile{border:1px solid var(--grid);border-radius:8px;padding:8px}
+.tile .tl{font-size:11px;color:var(--text-secondary)} .tile .tv{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.tile .td{font-size:11px} .up{color:var(--good-text)} .down{color:var(--critical)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
+.flow .fbox{flex:1 1 150px;border:1px solid var(--grid);border-radius:8px;padding:8px;font-size:12px;border-top:3px solid var(--accent)}
+.flow .fbox b{display:block;margin-bottom:3px} .flow .farr{align-self:center;color:var(--text-secondary)}
+.fbox.bad{border-top-color:var(--critical)} .fbox.ok{border-top-color:var(--good)}
+.gitwrap{overflow-x:auto;padding-bottom:4px}.gitrow{display:grid;grid-template-columns:repeat(7,minmax(74px,1fr));min-width:530px;gap:4px;align-items:end;position:relative;margin-top:4px}
+.gcol{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;font-size:10px;min-width:0}
+.gtag{font:10px ui-monospace,Menlo,monospace;padding:1px 5px;border-radius:999px;border:1px solid var(--grid);background:var(--surface-1);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gtag.src{border-color:var(--accent);color:var(--accent)} .gtag.dst{background:var(--accent);border-color:var(--accent);color:#fff}
+.gtag.ghost{opacity:.45;border-style:dashed}
+.gdot{width:16px;height:16px;border-radius:50%;border:2px solid var(--accent);background:var(--surface-1);position:relative;z-index:1}
+.gdot.past{background:var(--accent)} .gdot.future{border-color:var(--grid)}
+.gline{position:absolute;left:7%;right:7%;height:2px;background:var(--grid);bottom:calc(2.6em + 7px)}
+.gmsg{color:var(--text-secondary);line-height:1.2;min-height:2.4em}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:3px;margin:4px 0}
+.pyr div{height:22px;border-radius:4px;background:var(--accent-soft);color:var(--text-primary);font-size:11px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.pyr div.cur{background:var(--accent);color:#fff;font-weight:600}
+.tgrid{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 8px;align-items:center;font-size:11px}
+.tcells{display:flex;flex-wrap:wrap;gap:2px}
+.tc{width:12px;height:12px;border-radius:3px;background:var(--good);font-size:9px;line-height:12px;text-align:center;color:#fff}
+.tc.f{background:var(--critical)}
+.checks{list-style:none;padding:0;margin:4px 0} .checks li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--grid);font-size:13px}
+.ck{flex:none;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:#fff;background:var(--good)}
+.ck.no{background:var(--critical)} .ck.wait{background:var(--warning);color:#0b0b0b}
+.verdict{font-size:22px;font-weight:700;margin:6px 0} .verdict.go{color:var(--good-text)} .verdict.nogo{color:var(--critical)}
+.avatar{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--text-primary);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.who{display:flex;gap:10px;align-items:center}
+.pcard{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--grid);border-radius:10px;padding:10px}
+.sev{display:inline-flex;gap:4px;align-items:center;font-size:11px;padding:0 7px;border-radius:999px;border:1px solid;line-height:18px}
+.sev.critical{color:var(--critical);border-color:var(--critical)} .sev.high{color:var(--text-primary);border-color:var(--serious)} .sev.low{color:var(--text-primary);border-color:var(--warning)}
+.finding{border:1px solid var(--grid);border-radius:8px;padding:8px;margin:6px 0;font-size:12px}
+/* scenario walkthrough */
+.wt{border:1px solid var(--grid);border-radius:12px;padding:10px;margin:8px 0;background:var(--page)}
+.wt-pick{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.wt-pick button{font-size:12px;padding:3px 9px}
+.story{display:flex;gap:4px;overflow-x:auto;padding:2px 2px 8px}
+.sb{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;width:74px;padding:4px 2px;border-radius:8px;font-size:10px;line-height:1.2;text-align:center}
+.sb .num{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--good);font-weight:700;font-size:11px;background:var(--surface-1)}
+.sb.blocked .num{border-color:var(--accent)} .sb.defect .num{border-color:var(--critical)}
+.sb.cur{background:var(--accent-soft);border-color:var(--accent)} .sb.cur .num{background:var(--accent);border-color:var(--accent);color:#fff}
+.sb.done .num{background:var(--good);color:#fff;border-color:var(--good)}
+.sb .t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--text-secondary)}
+.wt-ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 8px}
+.narr{background:var(--surface-1);border:1px solid var(--grid);border-radius:10px;padding:10px;display:grid;grid-template-columns:auto 1fr;gap:10px}
+.narr .ttl{font-weight:600;font-size:14px}
+.refused{margin-top:6px;border:1px solid var(--accent);border-radius:8px;padding:6px 8px;font-size:12px;background:var(--accent-soft)}
+.defectbox{border-color:var(--critical);background:transparent;color:var(--critical)}
+.dchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.dchip{font-size:11px;border:1px solid var(--grid);border-radius:6px;padding:1px 6px;background:var(--surface-1)}
+.dchip b{font-weight:600}
+.recs{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.lane{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;align-items:start}
+.lane-h{font-size:11px;font-weight:600;color:var(--text-secondary);padding-top:6px}
+.lane-c{display:flex;flex-wrap:wrap;gap:6px}
+.rec{background:var(--surface-1);border:1px solid var(--grid);border-radius:8px;padding:6px 8px;font-size:11px;min-width:150px;flex:1 1 160px;max-width:260px;transition:opacity .25s,box-shadow .25s}
+.rec.idle{opacity:.5} .rec.hot{box-shadow:0 0 0 2px var(--accent)}
+.rec .rh{display:flex;justify-content:space-between;gap:4px;align-items:center;margin-bottom:3px}
+.rec .rid{font:600 11px ui-monospace,Menlo,monospace}
+.new{font-size:10px;font-weight:700;color:#fff;background:var(--accent);border-radius:4px;padding:0 4px}
+.rf{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:1px 8px}
+.rf dt{color:var(--text-secondary)} .rf dd{margin:0;overflow-wrap:anywhere}
+.rf .chg{background:var(--accent-soft);border-radius:3px;padding:0 3px;animation:flash 1.2s ease-out}
+@keyframes flash{from{box-shadow:0 0 0 3px var(--accent)}to{box-shadow:0 0 0 0 transparent}}
+.trk{display:flex;gap:2px;margin:4px 0 5px}
+.trk span{flex:1;height:5px;border-radius:2px;background:var(--grid)}
+.trk span.past{background:var(--accent-soft)} .trk span.now{background:var(--accent)}
+.trk-l{font-size:10px;color:var(--text-secondary)}
+.term-alt{color:var(--critical);font-weight:600}
+.modebtn{margin-left:auto}
+.strip{display:none;gap:10px;flex-wrap:wrap;padding:0 24px 12px}
+.strip .sg{display:flex;gap:3px;align-items:center;font-size:11px;color:var(--text-secondary)}
+.strip button{width:22px;height:22px;padding:0;border-radius:50%;font-size:10px;border:2px solid var(--good)}
+.strip button.fail{border-color:var(--critical)} .strip button.pending,.strip button.warn{border-color:var(--warning)}
+.strip button.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+.focus .strip{display:flex} .focus .board-wrap{display:none}
+.focus main{grid-template-columns:minmax(0,1fr)} .focus .panel{position:static;max-height:none}
+.focus .rec{max-width:300px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -85,6 +177,7 @@ details{border:1px solid var(--grid);border-radius:8px;margin:6px 0;padding:6px 
     <button id="prev" title="Previous step (←)">◀ Prev</button>
     <button id="play" aria-pressed="false" title="Play the release (space)">▶ Play release</button>
     <button id="next" title="Next step (→)">Next ▶</button>
+    <button id="mode" aria-pressed="false" title="Hide the board and give the walkthrough the full width">⤢ Walkthrough view</button>
   </div>
 </header>
 <div class="tabs" role="tablist">
@@ -95,8 +188,9 @@ details{border:1px solid var(--grid);border-radius:8px;margin:6px 0;padding:6px 
 
 <section id="pipeline">
   <div class="lifecycle" id="lifecycle" aria-label="CRM lifecycle areas touched by the selected step"></div>
+  <div class="strip" id="strip" aria-label="All steps"></div>
   <main>
-    <div>
+    <div class="board-wrap">
       <div class="board" id="board"></div>
       <div class="legend" id="legend"></div>
       <p class="muted">Click any step. Left border and badge show the result: ✓ Pass, ✕ Fail, ! Pending/Warning. Arrows are promotions between environments (branches).</p>
@@ -167,20 +261,286 @@ function auditTable(rows){
       const diff=keys.map(k=>`<div class="diff">${esc(k)}: ${k in (a.before||{})?`<del>${esc(a.before[k])}</del> `:""}<ins>${esc((a.after||{})[k])}</ins></div>`).join("");
       return `<tr><td>${a.seq}</td><td>${esc(a.actor)}</td><td>${esc(a.entity)} ${esc(a.entity_id)}</td><td>${esc(a.action)}</td><td>${diff}</td><td>${a.fr?frChip(a.fr):""}</td></tr>`}).join("")}</tbody></table>`;
 }
-function scenarioHtml(sc){
-  return `<details><summary>${esc(sc.name.replaceAll("_"," "))} ${badge(sc.passed?"pass":"fail")}</summary>
-   <p class="muted">${esc(sc.doc)}</p>
-   ${sc.steps.map(st=>`<div class="step"><div class="step-h"><span class="step-n">${st.n}</span><b>${esc(st.title)}</b> ${badge(st.outcome)}</div>
-     <div class="muted">${esc(st.on)} · ${esc(st.actor)}</div>${st.note?`<div>${esc(st.note)}</div>`:""}
-     <div>${st.frs.map(frChip).join("")}</div>
-     ${Object.keys(st.data||{}).length?`<dl class="kv">${Object.entries(st.data).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:""}
-     <details><summary>Audit trail (${st.audit.length})</summary>${auditTable(st.audit)}</details></div>`).join("")}</details>`;
-}
 function testsHtml(t){
   if (!t || !t.tests) return "";
   return `<h4>Tests (${t.passed}/${t.total} passed)</h4><details><summary>Show ${t.total} tests</summary><table><thead><tr><th>Test</th><th>FRs</th><th>Result</th></tr></thead><tbody>${
     t.tests.map(x=>`<tr><td><code>${esc(x.name)}</code></td><td>${x.frs.map(frChip).join("")}</td><td>${badge(x.outcome==="passed"?"pass":"fail")}</td></tr>`).join("")}</tbody></table></details>`;
 }
+// ===================== visual walkthroughs =====================
+const PERSONAS = Object.assign({"system-job":{title:"Scheduled daily job",role:"System"}}, RUN.personas||{});
+const initials = n => String(n).split(/[\s-]+/).filter(Boolean).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+const isNum = v => v !== "" && v !== null && v !== true && v !== false && isFinite(Number(v));
+const fmtMoney = v => Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtVal = (k,v) => (isNum(v) && String(v).includes(".") && /amount|arr|mrr|price|total|value|fee|credit|charge|remaining|acv|tcv|pipeline|unit/i.test(k)) ? fmtMoney(v) : String(v);
+const pct = (n,d) => d ? Math.round(n/d*1000)/10 : 0;
+const meterRow = (name, n, d, fig, tip) => `<div class="mrow" data-tip="${esc(tip||`${name}: ${n} of ${d}`)}"><span>${esc(name)}</span><span class="mtrack"><span class="mfill" style="width:${pct(n,d)}%"></span></span><span class="fig">${esc(fig ?? `${n}/${d}`)}</span></div>`;
+
+// -- requirements: FRs per lifecycle area
+function vizRequirements(s){
+  const by = s.details.by_area || {}, max = Math.max(...Object.values(by));
+  const name = Object.fromEntries(AREAS);
+  return `<h5>Requirements per lifecycle area</h5>${Object.entries(by).map(([a,n])=>meterRow(name[a]||a, n, max, n, `${name[a]||a}: ${n} requirements`)).join("")}
+   <h5>Files on the requirements branch</h5><div class="dchips">${(s.details.files||[]).map(f=>`<span class="dchip">${esc(f)}</span>`).join("")}</div>`;
+}
+
+// -- git: one line of history, branch pointers, the fast-forward move
+const COMMITS = [["requirements","req: baseline FRs"],["development","feat: CRM + unit tests"],["testing","test: SIT/E2E/UAT + dashboard"],
+  ["qa","release: QA sign-off"],["uat","release: UAT sign-off"],["production","release: prod + hot fix"],["visualize","viz: this diagram"]];
+const PROMOTE = {"merge-req":["requirements","development"],"DEV>QA":["testing","qa"],"QA>UAT":["qa","uat"],"UAT>PROD":["uat","production"]};
+function vizGit(s){
+  const pair = s.key==="merge-req" ? PROMOTE["merge-req"] : PROMOTE[`${s.details.from}>${s.details.to}`];
+  if (!pair) return "";
+  const [src, dst] = pair;
+  const si = COMMITS.findIndex(c=>c[0]===src), di = COMMITS.findIndex(c=>c[0]===dst);
+  const cols = COMMITS.map(([b,msg],i)=>{
+    const tags = [];
+    if (i===si) tags.push(`<span class="gtag src">${src}</span>`, `<span class="gtag dst">${dst} ⇐</span>`);
+    else if (i===di) tags.push(`<span class="gtag ghost" data-tip="${esc(dst)} then adds its own sign-off commit here">${dst} next</span>`);
+    else if (i<si) tags.push(`<span class="gtag">${b}</span>`);
+    return `<div class="gcol">${tags.join("")}<span class="gdot ${i<=si?"past":i===di?"":"future"}"></span><span class="gmsg">${esc(msg)}</span></div>`;
+  }).join("");
+  const sign = s.details.to ? `then commits <code>environments/${dst==="production"?"prod":dst}.json</code> as its sign-off` : "then development adds code on top";
+  return `<h5>Fast-forward merge: <code>${dst}</code> moves to the same commit as <code>${src}</code></h5>
+   <div class="gitwrap"><div class="gitrow"><span class="gline"></span>${cols}</div></div>
+   <p class="muted">No new merge commit is made, so ${dst} runs exactly the build that passed ${src}; it ${sign}.</p>
+   ${s.details.data_source?`<div class="dchips"><span class="dchip">Data here: <b>${esc(s.details.data_source)}</b></span><span class="dchip">PII masking: <b>${s.details.mask_pii?"on":"off"}</b></span><span class="dchip">Rule: <b>${esc(s.details.rule)}</b></span></div>`:""}`;
+}
+
+// -- implementation: module → FR matrix
+function vizImplement(s){
+  const mods = {};
+  Object.entries(s.details.modules||{}).forEach(([fr,ms])=>ms.forEach(m=>(mods[m]=mods[m]||[]).push(fr)));
+  const rows = Object.entries(mods).sort((a,b)=>b[1].length-a[1].length);
+  const max = Math.max(...rows.map(r=>r[1].length));
+  const miss = s.details.not_cited||[];
+  return `<h5>Which module implements which requirement</h5>${rows.map(([m,frs])=>`<div class="mrow"><code>${esc(m.replace("crm/",""))}</code><span class="mtrack"><span class="mfill" style="width:${pct(frs.length,max)}%"></span></span><span class="fig">${frs.length}</span></div>
+     <div class="dchips" style="margin:0 0 6px">${frs.sort().map(frChip).join("")}</div>`).join("")}
+   <ul class="checks"><li><span class="ck ${miss.length?"no":""}">${miss.length?"✕":"✓"}</span>${miss.length?`Not cited in code: ${miss.join(", ")}`:"Every requirement is cited by at least one function (Implements: FR-…)"}</li></ul>`;
+}
+
+// -- tests: pyramid + one square per test grouped by area
+function levelCounts(){
+  const c = {};
+  steps.filter(x=>x.key.startsWith("tests-") && x.tests).forEach(x=>c[x.tests.level]=x.tests);
+  return c;
+}
+function vizTests(s){
+  const t = s.tests, lv = levelCounts(), cur = s.key.replace("tests-","");
+  const order = ["uat","e2e","sit","unit"], widths = {uat:38,e2e:56,sit:74,unit:100};
+  const pyr = `<div class="pyr">${order.map(l=>`<div class="${l===cur?"cur":""}" style="width:${widths[l]}%" data-tip="${l.toUpperCase()}: ${lv[l]?lv[l].passed+"/"+lv[l].total+" passed":"not yet written"}">${l.toUpperCase()} · ${lv[l]?lv[l].total:"–"}</div>`).join("")}</div>`;
+  if (!t || !t.tests) return `<h5>Test pyramid</h5>${pyr}<p class="muted">No tests at this level yet.</p>`;
+  const groups = {};
+  t.tests.forEach(x=>{ const a=(x.frs[0]||"FR-OTHER-0").split("-")[1]; (groups[a]=groups[a]||[]).push(x); });
+  const name = Object.fromEntries(AREAS);
+  return `<h5>Test pyramid (this level highlighted)</h5>${pyr}
+   <h5>Each square is one ${cur.toUpperCase()} test, grouped by the requirement area it proves</h5>
+   <div class="tgrid">${Object.entries(groups).map(([a,xs])=>`<span>${esc(name[a]||a)}</span><span class="tcells">${xs.map(x=>`<span class="tc ${x.outcome==="passed"?"":"f"}" data-tip="${esc(x.name+" — "+x.outcome)}">${x.outcome==="passed"?"":"✕"}</span>`).join("")}</span>`).join("")}</div>
+   <div class="keyrow"><span class="key"><span class="sw" style="background:var(--good)"></span>✓ Passed</span><span class="key"><span class="sw" style="background:var(--critical)"></span>✕ Failed</span><span>Hover a square for the test name</span></div>`;
+}
+
+// -- gates: checklist of everything that ran in this environment
+function vizGate(s){
+  const prior = steps.filter(x=>x.env===s.env && x!==s);
+  const ok = s.status==="pass";
+  const cov = s.details.coverage_pct;
+  return `<div class="verdict ${ok?"go":"nogo"}">${ok?"✓ GO":"✕ NO-GO"} <span class="muted" style="font-weight:400">${esc(s.summary)}</span></div>
+   <ul class="checks">${prior.map(x=>`<li><span class="ck ${x.status==="pass"?"":x.status==="fail"?"no":"wait"}">${x.status==="pass"?"✓":x.status==="fail"?"✕":"!"}</span><span><a href="#${x.id}" data-goto="${steps.indexOf(x)}">${esc(x.title)}</a></span></li>`).join("")}</ul>
+   ${cov!==undefined?`<h5>Requirement coverage</h5>${meterRow("Covered", cov, 100, cov+"%")}${(s.details.untested||[]).length?`<p class="muted">Untested: ${s.details.untested.join(", ")}</p>`:""}`:""}`;
+}
+
+// -- migration reconciliation
+function vizRecon(rep, title){
+  if (!rep) return "";
+  const E = rep.entities || rep;
+  const rows = Object.entries(E).map(([e,r])=>{
+    const tot = r.source||1;
+    const segs = [["ins",r.inserted],["skp",r.skipped],["rej",r.rejected]].filter(x=>x[1]>0)
+      .map(([c,n])=>`<span class="seg ${c}" style="width:${n/tot*100}%"></span>`).join("");
+    return `<div class="mrow" data-tip="${esc(`${e}: ${r.source} source rows = ${r.inserted} inserted + ${r.skipped} skipped + ${r.rejected} rejected`)}"><span>${esc(e)}</span><span class="mtrack" style="background:transparent">${segs}</span><span class="fig">${r.inserted}+${r.skipped}+${r.rejected} = ${r.source}</span></div>`;
+  }).join("");
+  let arr = "";
+  if (rep.valid_source_arr !== undefined) {
+    const a = Number(rep.valid_source_arr), b = Number(rep.loaded_arr), m = Math.max(a,b,1);
+    arr = `<h5>ARR check: what the legacy system says vs what landed</h5>
+      ${meterRow("Legacy (valid rows)", a, m, fmtMoney(a))}${meterRow("Loaded into CRM", b, m, fmtMoney(b))}
+      <ul class="checks"><li><span class="ck ${rep.balanced?"":"no"}">${rep.balanced?"✓":"✕"}</span>${rep.balanced?"Counts and ARR reconcile":"Does not reconcile"}</li></ul>`;
+  }
+  const errs = (rep.errors||[]).length ? `<h5>Rejected legacy rows (sent back to data owners, not loaded)</h5><table><thead><tr><th>Entity</th><th>Row</th><th>Why</th></tr></thead><tbody>${rep.errors.map(e=>`<tr><td>${esc(e.entity)}</td><td><code>${esc(e.row)}</code></td><td>${esc(e.reason)}</td></tr>`).join("")}</tbody></table>` : "";
+  return `<h5>${esc(title)}</h5>${rows}
+   <div class="keyrow"><span class="key"><span class="sw" style="background:var(--good)"></span>Inserted</span><span class="key"><span class="sw" style="background:var(--neutral)"></span>Skipped (already loaded)</span><span class="key"><span class="sw" style="background:var(--critical)"></span>Rejected</span></div>${arr}${errs}`;
+}
+function vizMasked(s){
+  const smp = s.details.masked_sample||[];
+  return smp.length ? `<h5>What testers see after masking</h5><table><thead><tr><th>Contact</th><th>Email</th><th>Phone</th></tr></thead><tbody>${smp.map(c=>`<tr><td><code>${esc(c.id)}</code></td><td>🔒 ${esc(c.email)}</td><td class="muted">${c.phone?esc(c.phone):"removed"}</td></tr>`).join("")}</tbody></table>` : "";
+}
+
+// -- production monitor
+const KPI_LABEL = {arr:"ARR",mrr:"MRR",open_pipeline:"Open pipeline",expected_pipeline:"Weighted pipeline",win_rate_pct:"Win rate %",arr_renewing_next_90d:"ARR renewing ≤90d",churned_arr:"Churned ARR",active_contracts:"Active contracts",audit_entries:"Audit entries"};
+function vizMonitor(s){
+  const d = s.details, k = d.kpis||{};
+  const prevStep = steps.slice(0, steps.indexOf(s)).reverse().find(x=>x.key.startsWith("monitor"));
+  const pk = prevStep ? prevStep.details.kpis||{} : null;
+  const tiles = Object.entries(k).map(([key,v])=>{
+    let delta = "";
+    if (pk && pk[key]!==undefined && isNum(v) && Number(v)!==Number(pk[key])) {
+      const diff = Number(v)-Number(pk[key]);
+      delta = `<div class="td ${diff>0?"up":"down"}">${diff>0?"▲":"▼"} ${String(v).includes(".")?fmtMoney(Math.abs(diff)):Math.abs(diff)} vs run #1</div>`;
+    }
+    return `<div class="tile"><div class="tl">${esc(KPI_LABEL[key]||key)}</div><div class="tv">${esc(v===null?"–":String(v).includes(".")?fmtMoney(v):v)}</div>${delta}</div>`;
+  }).join("");
+  const f = d.findings||[];
+  const fl = f.length ? f.map(x=>`<div class="finding"><span class="sev ${x.severity}">${x.severity==="critical"?"✕":x.severity==="high"?"▲":"!"} ${esc(x.severity)}</span> <b>${esc(x.check)}</b> ${frChip(x.fr)}
+      <div class="dchips">${x.records.map(r=>`<span class="dchip">${esc(r)}</span>`).join("")}</div></div>`).join("")
+    : `<ul class="checks"><li><span class="ck">✓</span>All ${(d.checks_run||[]).length} checks clean</li></ul>`;
+  return `<h5>Live KPIs on ${esc(d.date)}</h5><div class="tiles">${tiles}</div>
+   <h5>Findings (${f.length}) · incidents (${(d.incidents||[]).length})</h5>${fl}
+   <div class="keyrow">Severity: <span class="sev critical">✕ critical</span><span class="sev high">▲ high</span><span class="sev low">! low</span> · critical and high open an incident</div>`;
+}
+
+// -- hot fix: detect → diagnose → fix → verify
+function vizHotfix(s){
+  const i = steps.indexOf(s), before = steps[i-1], after = steps[i+1];
+  const inc = before && before.details.incidents ? before.details.incidents : [];
+  const jr = (s.details.job_result||{}).renewals || {};
+  const created = jr.created||[];
+  const flow = `<div class="flow">
+    <div class="fbox bad"><b>1 · Detect</b>${inc.map(x=>`${esc(x.check)} (${x.count})`).join("<br>")||"Monitor run #1"}</div><span class="farr">➜</span>
+    <div class="fbox"><b>2 · Diagnose</b>Code is right; the daily job was never run at cutover, so migrated contracts never entered the renewal window logic.</div><span class="farr">➜</span>
+    <div class="fbox"><b>3 · Fix</b>Run the job (runbook step 6): ${created.length} renewal opportunit${created.length===1?"y":"ies"} created${(jr.auto_renewed||[]).length?`, ${jr.auto_renewed.length} auto-renewed`:""}${(jr.expired||[]).length?`, ${jr.expired.length} expired`:""}. Regression test added.</div><span class="farr">➜</span>
+    <div class="fbox ${after && after.status==="pass"?"ok":"bad"}"><b>4 · Verify</b>${after?esc(after.title):"–"}</div></div>`;
+  return `<h5>Incident flow</h5>${flow}<h5>Records the fix created</h5>${recordBoard({steps:[{audit:s.audit}]},0)}
+   <p class="muted">Then back-merge: production → uat → qa → testing → development, so the next release keeps the fix.</p>`;
+}
+
+// -- persona acceptance
+function vizPersona(s){
+  const name = s.title.split(" (")[0], p = PERSONAS[name]||{};
+  const ch = s.details.checks||[];
+  return `<div class="pcard"><span class="avatar">${esc(initials(name))}</span><div><b>${esc(name)}</b> · ${esc(p.title||"")} <span class="muted">(${esc(p.role||"")})</span>
+     <div class="muted">“${esc(p.goal||s.summary)}”</div></div></div>
+   <ul class="checks">${ch.map(c=>`<li><span class="ck ${c.passed?"":"no"}">${c.passed?"✓":"✕"}</span><span>${esc(c.check)} ${frChip(c.fr)}</span></li>`).join("")}</ul>
+   <div class="verdict ${s.status==="pass"?"go":"nogo"}">${s.status==="pass"?`✓ ${esc(name.split(" ")[0])} accepts`:`✕ ${esc(name.split(" ")[0])} rejects`}</div>`;
+}
+
+function visualFor(s){
+  const k = s.key, d = s.details||{};
+  if (k==="requirements") return vizRequirements(s);
+  if (k==="merge-req" || k==="promote") return vizGit(s);
+  if (k==="implement") return vizImplement(s);
+  if (k.startsWith("tests-")) return vizTests(s);
+  if (k==="gate") return vizGate(s);
+  if (k==="masked-copy") return vizRecon(d.reconciliation, "Masked copy loaded into UAT: every source row accounted for") + vizMasked(s);
+  if (k==="cutover") return vizRecon(d.reconciliation, "Cutover: every legacy row accounted for");
+  if (k==="idempotent") return vizRecon(d.second_run, "Second run: everything is skipped by external id, nothing duplicated");
+  if (k.startsWith("monitor")) return vizMonitor(s);
+  if (k==="hotfix") return vizHotfix(s);
+  if (k.startsWith("persona-")) return vizPersona(s);
+  return "";
+}
+
+// ---------------- scenario walkthrough: rebuild records from the audit trail ----------------
+const REC_ORDER = ["Lead","Account","Contact","Opportunity","Quote","Contract","Subscription","Asset","Termination","Task","Churn"];
+const TRACKS = {
+  Lead:{f:"status",s:["New","Working","Qualified","Converted"],alt:["Disqualified"]},
+  Opportunity:{f:"stage",s:["Prospecting","Discovery","Solution","Proposal","Negotiation","Closed Won"],alt:["Closed Lost"]},
+  Quote:{f:"status",s:["Draft","In Approval","Approved","Accepted"],alt:["Rejected","Expired"]},
+  Contract:{f:"status",s:["Active","Pending Termination","Terminated"],alt:["Renewed","Expired"]},
+  Termination:{f:"status",s:["Pending","Completed"],alt:["Withdrawn"]},
+};
+function buildRecords(sc, upto){
+  const recs = new Map();
+  sc.steps.slice(0, upto+1).forEach((st,i)=>(st.audit||[]).forEach(a=>{
+    const key = a.entity+":"+a.entity_id;
+    let r = recs.get(key);
+    if (!r){ r = {entity:a.entity,id:a.entity_id,f:{},born:i,hot:false,chg:new Set(),acts:[],lines:[],newLine:-1}; recs.set(key,r); }
+    let after = a.after||{};
+    if (a.action==="line_added"){            // quote lines are a list, not fields of the quote
+      const {sku, quantity, discount_pct, unit, ...rest} = after;
+      r.lines.push(`${quantity} × ${sku}${unit?` @ ${fmtMoney(unit)}`:discount_pct&&Number(discount_pct)?` −${Number(discount_pct)}%`:""}`);
+      if (i===upto) r.newLine = r.lines.length-1;
+      after = rest;
+    } else if (a.action==="discount"){
+      const {line, discount_pct, ...rest} = after;
+      r.lines = r.lines.map((x,j)=>j===Number(line)-1 ? x.replace(/ −\d+(\.\d+)?%$/,"")+` −${Number(discount_pct)}%` : x);
+      after = rest;
+    }
+    Object.assign(r.f, after);
+    if (i===upto){ r.hot = true; Object.keys(after).forEach(k=>r.chg.add(k)); r.acts.push(a.action); }
+  }));
+  return [...recs.values()];
+}
+function track(r){
+  const T = TRACKS[r.entity]; if (!T) return "";
+  const v = r.f[T.f]; if (!v) return "";
+  if (T.alt.includes(v)) return `<div class="trk-l"><span class="term-alt">${esc(v)}</span></div>`;
+  const idx = T.s.indexOf(v);
+  return `<div class="trk" aria-label="${esc(T.f)} ${esc(v)}">${T.s.map((x,i)=>`<span class="${i<idx?"past":i===idx?"now":""}" data-tip="${esc(x)}"></span>`).join("")}</div>`;
+}
+const HIDE = new Set(["before","after","opportunity","primary"]);
+function recordCard(r, upto){
+  const fields = Object.entries(r.f).filter(([k])=>!HIDE.has(k)).slice(0,9);
+  const isNew = r.hot && r.acts.some(a=>a==="created"||a==="migrated");
+  const lines = r.lines.length ? `<dt>lines</dt><dd>${r.lines.map((x,j)=>j===r.newLine?`<span class="chg">${esc(x)}</span>`:esc(x)).join("<br>")}</dd>` : "";
+  return `<div class="rec ${r.hot?"hot":"idle"}"><div class="rh"><span class="rid">${esc(r.id)}</span>${isNew?'<span class="new">NEW</span>':r.hot?`<span class="muted">${esc(r.acts[r.acts.length-1].replaceAll("_"," "))}</span>`:""}</div>
+    ${track(r)}<dl class="rf">${fields.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${r.chg.has(k)?`<span class="chg">${esc(fmtVal(k,v))}</span>`:esc(fmtVal(k,v))}</dd>`).join("")}${lines}</dl></div>`;
+}
+function recordBoard(sc, upto){
+  const recs = buildRecords(sc, upto);
+  if (!recs.length) return '<p class="muted">No records yet.</p>';
+  const by = {};
+  recs.forEach(r=>(by[r.entity]=by[r.entity]||[]).push(r));
+  const ents = Object.keys(by).sort((a,b)=>(REC_ORDER.indexOf(a)+99)%99-(REC_ORDER.indexOf(b)+99)%99);
+  return `<div class="recs">${ents.map(e=>`<div class="lane"><div class="lane-h">${esc(e)} <span class="muted">${by[e].length}</span></div><div class="lane-c">${by[e].map(r=>recordCard(r,upto)).join("")}</div></div>`).join("")}</div>`;
+}
+
+const WT = {s:null, si:0, n:0, timer:null};
+function walkthrough(s){
+  WT.s = s; WT.si = 0; WT.n = 0; stopWT();
+  return `<div class="wt" id="wt"></div>`;
+}
+function stopWT(){ if (WT.timer){ clearInterval(WT.timer); WT.timer=null; } }
+function wtRender(){
+  const box = document.getElementById("wt"); if (!box || !WT.s) return;
+  const scs = WT.s.scenarios, sc = scs[WT.si], st = sc.steps[WT.n];
+  const p = PERSONAS[st.actor]||{};
+  const refused = st.outcome==="blocked" ? `<div class="refused">⛔ <b>Refused as designed.</b> ${esc(st.note.replace("Refused as designed: ",""))}<br><span class="muted">Nothing changed: the business rule protected the data. This is a good outcome.</span></div>`
+    : st.outcome==="defect" ? `<div class="refused defectbox">✕ <b>Defect:</b> ${esc(st.note)}</div>` : "";
+  const data = Object.entries(st.data||{});
+  box.innerHTML = `
+   ${scs.length>1?`<div class="wt-pick" role="tablist">${scs.map((x,i)=>`<button data-wsc="${i}" aria-pressed="${i===WT.si}">${x.passed?"✓":"✕"} ${esc(x.name.replaceAll("_"," "))}</button>`).join("")}</div>`:""}
+   <div class="muted">${esc(sc.doc)}</div>
+   <div class="story" role="list">${sc.steps.map((x,i)=>`<button class="sb ${x.outcome} ${i===WT.n?"cur":i<WT.n?"done":""}" data-wn="${i}" role="listitem" aria-label="Step ${i+1}: ${esc(x.title)}"><span class="num">${x.outcome==="blocked"?"⛔":i+1}</span><span class="t">${esc(x.title)}</span></button>`).join("")}</div>
+   <div class="wt-ctl"><button data-wgo="-1">◀ Back</button><button data-wplay aria-pressed="${!!WT.timer}">${WT.timer?"⏸ Pause":"▶ Walk me through it"}</button><button data-wgo="1">Next ▶</button>
+     <span class="muted">Step ${WT.n+1} of ${sc.steps.length} · ${esc(st.on)}</span></div>
+   <div class="narr"><span class="avatar">${esc(initials(st.actor))}</span><div>
+     <div class="muted">${esc(st.actor)}${p.title?` · ${esc(p.title)}`:""}</div>
+     <div class="ttl">${esc(st.title)}</div>
+     ${st.note && st.outcome!=="blocked"?`<div>${esc(st.note)}</div>`:""}${refused}
+     ${data.length?`<div class="dchips">${data.map(([k,v])=>`<span class="dchip">${esc(k)}: <b>${esc(fmtVal(k,v))}</b></span>`).join("")}</div>`:""}
+     <div class="dchips">${st.frs.map(frChip).join("")}</div></div></div>
+   <h5 style="margin:10px 0 0;font-size:12px;color:var(--text-secondary)">CRM records after this step · highlighted cards changed now, highlighted values are the changes</h5>
+   ${recordBoard(sc, WT.n)}
+   <details><summary>Audit entries written in this step (${st.audit.length})</summary>${auditTable(st.audit)}</details>`;
+  const areas = new Set(st.frs.map(f=>f.split("-")[1]));
+  document.querySelectorAll(".lc").forEach(e=>e.classList.toggle("on", areas.has(e.dataset.area)));
+  box.querySelector(".sb.cur")?.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
+}
+function wtGo(n){
+  const sc = WT.s.scenarios[WT.si];
+  WT.n = Math.max(0, Math.min(sc.steps.length-1, n)); wtRender();
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-wsc]"); if (a){ stopWT(); WT.si=+a.dataset.wsc; WT.n=0; wtRender(); return; }
+  const b = e.target.closest("[data-wn]"); if (b){ stopWT(); wtGo(+b.dataset.wn); return; }
+  const g = e.target.closest("[data-wgo]"); if (g){ stopWT(); wtGo(WT.n + +g.dataset.wgo); return; }
+  const p = e.target.closest("[data-wplay]"); if (p){
+    if (WT.timer){ stopWT(); wtRender(); return; }
+    const sc = WT.s.scenarios[WT.si]; if (WT.n >= sc.steps.length-1) WT.n = -1;
+    WT.timer = setInterval(()=>{ const sc2 = WT.s.scenarios[WT.si]; if (WT.n >= sc2.steps.length-1){ stopWT(); wtRender(); return; } wtGo(WT.n+1); }, 2400);
+    wtGo(WT.n+1);
+  }
+});
+
 function select(i, scroll=true){
   current = Math.max(0, Math.min(steps.length-1, i));
   const s = steps[current], L = s.lesson || {};
@@ -192,20 +552,24 @@ function select(i, scroll=true){
   document.querySelectorAll(".lc").forEach(e=>e.classList.toggle("on", areas.has(e.dataset.area)));
   $("#bar").style.width = ((current+1)/steps.length*100)+"%";
   const details = Object.entries(s.details||{});
+  const vis = visualFor(s), hasSc = (s.scenarios||[]).length > 0;
   $("#panel").innerHTML = `
     <div class="muted">Step ${current+1} of ${steps.length} · ${ENV_NAME[s.env]} · <code>${esc(ENV_BRANCH[s.env])}</code></div>
     <h3>${esc(s.title)}</h3>
     <div>${badge(s.status)} <span class="agent"><span class="dot" style="background:var(${AGENTS[s.agent]})"></span>${s.agent} agent</span></div>
     <p>${esc(s.summary)}</p>
+    ${vis||hasSc?`<h4>What happened</h4><div class="vis">${vis}</div>`:""}
+    ${hasSc?`<h5 style="margin:12px 0 4px;font-size:12px;color:var(--text-secondary)">Visual walkthrough: ${s.scenarios.length>1?`${s.scenarios.length} scenarios, pick one, then`:""} press ▶ or click any numbered step</h5>${walkthrough(s)}`:""}
     ${L.concept?`<div class="box learn"><div class="label">SDLC concept: ${esc(L.concept)}</div><div>${esc(L.learn)}</div></div>
     <div class="box claude"><div class="label">How Claude Code helps</div><div>${esc(L.claude)}</div>
       <div class="try"><code>${esc(L.try)}</code><button class="copy" data-copy="${esc(L.try)}" title="Copy prompt">Copy</button></div></div>`:""}
     ${s.git?`<h4>Command</h4><pre>${esc(s.git)}</pre>`:""}
     ${s.frs.length?`<h4>Requirements touched (${s.frs.length})</h4><div>${s.frs.map(frChip).join("")}</div>`:""}
-    ${details.length?`<h4>What happened</h4><dl class="kv">${details.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${renderValue(v)}</dd>`).join("")}</dl>`:""}
     ${testsHtml(s.tests)}
-    ${(s.scenarios||[]).length?`<h4>Simulated scenarios (${s.scenarios.length}): open one to replay each step</h4>${s.scenarios.map(scenarioHtml).join("")}`:""}
-    ${s.audit && s.audit.length?`<h4>Audit trail</h4>${auditTable(s.audit)}`:""}`;
+    ${details.length?`<details><summary>Raw data for this step</summary><dl class="kv">${details.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${renderValue(v)}</dd>`).join("")}</dl></details>`:""}
+    ${s.audit && s.audit.length && s.key!=="hotfix"?`<details><summary>Audit trail (${s.audit.length})</summary>${auditTable(s.audit)}</details>`:""}`;
+  if (hasSc) wtRender();
+  document.querySelectorAll("#strip button").forEach(b=>b.classList.toggle("sel", +b.dataset.i===current));
   if (location.hash !== "#"+s.id) history.replaceState(null,"","#"+s.id);
 }
 function play(){
@@ -229,6 +593,11 @@ document.addEventListener("mouseover", e => { const el=e.target.closest("[data-t
 document.addEventListener("mousemove", e => { tip.style.left=(e.clientX+12)+"px"; tip.style.top=(e.clientY+12)+"px"; });
 document.addEventListener("mouseout", e => { if (e.target.closest("[data-tip]")) tip.style.display="none"; });
 
+// walkthrough view: compact step strip instead of the board
+$("#strip").innerHTML = ENVS.map(env=>`<span class="sg">${ENV_NAME[env]} ${steps.filter(x=>x.env===env).map(x=>`<button class="${x.status}" data-i="${steps.indexOf(x)}" data-tip="${esc(x.title)}" aria-label="${esc(x.title)}">${steps.indexOf(x)+1}</button>`).join("")}</span>`).join("");
+$("#strip").addEventListener("click", e=>{ const b=e.target.closest("button[data-i]"); if(b){ if (timer) play(); select(+b.dataset.i); } });
+$("#mode").onclick = () => { const on = document.querySelector(".viz-root").classList.toggle("focus"); $("#mode").setAttribute("aria-pressed", on); $("#mode").textContent = on ? "▦ Board view" : "⤢ Walkthrough view"; };
+
 // learning path
 const seen = new Set();
 const lessons = steps.filter(s=>s.lesson && s.lesson.concept && !seen.has(s.lesson.concept) && seen.add(s.lesson.concept));
@@ -237,6 +606,7 @@ $("#lp").innerHTML = RUN.learning.map(card=>`<div class="lp-card"><h3>${esc(card
    lessons.map((s,i)=>`<tr><td>${i+1}</td><td><b>${esc(s.lesson.concept)}</b></td><td><a href="#${s.id}" data-goto="${steps.indexOf(s)}">${ENV_NAME[s.env]}: ${esc(s.title)}</a></td><td>${esc(s.lesson.learn)}</td><td><code>${esc(s.lesson.try)}</code></td></tr>`).join("")}</tbody></table></div>`;
 document.addEventListener("click", e => { const g=e.target.closest("[data-goto]"); if(!g) return; e.preventDefault(); document.querySelector('.tab[data-tab="pipeline"]').click(); select(+g.dataset.goto); });
 
+window.addEventListener("hashchange", () => { const j = steps.findIndex(s => "#"+s.id === location.hash); if (j >= 0 && j !== current) select(j); });
 const start = steps.findIndex(s => "#"+s.id === location.hash);
 select(start >= 0 ? start : 0, false);
 </script>

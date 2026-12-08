@@ -18,6 +18,7 @@ from .testrun import ROOT, all_requirements, implemented_requirements, run_level
 
 GO_LIVE = date(2026, 3, 2)
 MAX_AUDIT = 30
+MAX_SCENARIO_AUDIT = 200   # walkthroughs rebuild record state from the full trail
 
 
 def _git_head() -> str:
@@ -70,7 +71,7 @@ def _test_step(run: Run, env: str, level: str, agent: str) -> dict:
 
 def _scenario_payload(result: dict) -> dict:
     for s in result["steps"]:
-        s["audit"] = s["audit"][:MAX_AUDIT]
+        s["audit"] = s["audit"][:MAX_SCENARIO_AUDIT]
     return {k: v for k, v in result.items() if k != "crm"}
 
 
@@ -236,7 +237,9 @@ def build_run() -> dict:
     return {"generated_for": GO_LIVE.isoformat(), "commit": _git_head(),
             "environments": {k: {"branch": v.branch, "data": v.data_source, "mask_pii": v.mask_pii, "gate": v.gate}
                              for k, v in ENVIRONMENTS.items()},
-            "gates": run.gates, "requirements": reqs, "steps": run.steps}
+            "gates": run.gates, "requirements": reqs, "steps": run.steps,
+            "personas": {p.name: {"key": k, "title": p.title, "role": p.role, "goal": p.goal}
+                         for k, p in PERSONAS.items()}}
 
 
 def main() -> None:

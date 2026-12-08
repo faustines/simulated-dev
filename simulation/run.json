@@ -1,6 +1,6 @@
 {
  "generated_for": "2026-03-02",
- "commit": "2c96aff",
+ "commit": "d9579dd",
  "environments": {
   "DEV": {
    "branch": "development",
@@ -650,7 +650,7 @@
       "name": "test_FR_OPP_002_solution_needs_amount_and_proposal_needs_quote",
       "file": "tests.unit.test_opportunities_cpq",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-OPP-002"
       ],
@@ -860,7 +860,7 @@
       "name": "test_FR_CPQ_005_only_12_24_36_month_terms",
       "file": "tests.unit.test_opportunities_cpq",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-CPQ-005"
       ],
@@ -870,7 +870,7 @@
       "name": "test_FR_CPQ_006_analytics_requires_platform_and_fits_seats",
       "file": "tests.unit.test_opportunities_cpq",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-CPQ-006"
       ],
@@ -940,7 +940,7 @@
       "name": "test_FR_QUOTE_004_expired_quote_cannot_be_accepted",
       "file": "tests.unit.test_quotes_contracts",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-QUOTE-004"
       ],
@@ -1160,7 +1160,7 @@
       "name": "test_FR_MIG_003_masking_outside_production",
       "file": "tests.unit.test_renewal_termination_audit_migration",
       "outcome": "passed",
-      "time": 0.001,
+      "time": 0.0,
       "frs": [
        "FR-MIG-003"
       ],
@@ -1845,7 +1845,7 @@
     "from": "DEV",
     "to": "QA",
     "rule": "ok",
-    "commit": "2c96aff",
+    "commit": "d9579dd",
     "data_source": "synthetic seed + scenarios (masked)",
     "mask_pii": true
    },
@@ -1908,7 +1908,7 @@
       "name": "test_FR_CON_001_quote_acceptance_creates_contract_subscriptions_assets",
       "file": "tests.sit.test_integration",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-CON-001"
       ],
@@ -1918,7 +1918,7 @@
       "name": "test_FR_REN_003_renewal_quote_mirrors_active_subscriptions_after_expansion",
       "file": "tests.sit.test_integration",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-REN-003"
       ],
@@ -2000,7 +2000,7 @@
       "name": "test_FR_AUD_001_every_scenario_runs_without_defects[new_business_manager_approval]",
       "file": "tests.e2e.test_lifecycle",
       "outcome": "passed",
-      "time": 0.001,
+      "time": 0.002,
       "frs": [
        "FR-AUD-001"
       ],
@@ -2030,7 +2030,7 @@
       "name": "test_FR_AUD_001_every_scenario_runs_without_defects[quote_expiry]",
       "file": "tests.e2e.test_lifecycle",
       "outcome": "passed",
-      "time": 0.001,
+      "time": 0.0,
       "frs": [
        "FR-AUD-001"
       ],
@@ -2090,7 +2090,7 @@
       "name": "test_FR_LEAD_001_to_FR_CON_003_lead_to_contract",
       "file": "tests.e2e.test_lifecycle",
       "outcome": "passed",
-      "time": 0.001,
+      "time": 0.0,
       "frs": [
        "FR-LEAD-001",
        "FR-CON-003"
@@ -2101,7 +2101,7 @@
       "name": "test_FR_REN_005_contract_to_renewal",
       "file": "tests.e2e.test_lifecycle",
       "outcome": "passed",
-      "time": 0.001,
+      "time": 0.0,
       "frs": [
        "FR-REN-005"
       ],
@@ -6379,7 +6379,7 @@
     "from": "QA",
     "to": "UAT",
     "rule": "ok",
-    "commit": "2c96aff",
+    "commit": "d9579dd",
     "data_source": "masked copy of legacy data + persona scenarios",
     "mask_pii": true
    },
@@ -11627,7 +11627,7 @@
     "from": "UAT",
     "to": "PROD",
     "rule": "ok",
-    "commit": "2c96aff",
+    "commit": "d9579dd",
     "data_source": "legacy data migrated",
     "mask_pii": false
    },
@@ -12621,5 +12621,55 @@
    "git": "",
    "tests": null
   }
- ]
+ ],
+ "personas": {
+  "Maya Chen": {
+   "key": "maya",
+   "title": "Marketing Ops Manager",
+   "role": "Marketing",
+   "goal": "Good leads reach the right rep immediately and duplicates are blocked."
+  },
+  "Raj Patel": {
+   "key": "raj",
+   "title": "Account Executive",
+   "role": "SalesRep",
+   "goal": "Convert a qualified lead and send a correct quote in minutes."
+  },
+  "Ana Souza": {
+   "key": "ana",
+   "title": "Account Executive",
+   "role": "SalesRep",
+   "goal": "Share the NA lead flow fairly with Raj."
+  },
+  "Elena Rossi": {
+   "key": "elena",
+   "title": "Sales Manager",
+   "role": "SalesManager",
+   "goal": "Approve only the discounts that need me; see an honest pipeline."
+  },
+  "Victor Osei": {
+   "key": "victor",
+   "title": "VP Sales",
+   "role": "VPSales",
+   "goal": "Control big discounts and trust the forecast and win rate."
+  },
+  "Sam Rivera": {
+   "key": "sam",
+   "title": "Customer Success Manager",
+   "role": "CSM",
+   "goal": "Never miss a renewal; save at-risk customers before they leave."
+  },
+  "Fatima Al-Sayed": {
+   "key": "fatima",
+   "title": "Revenue Operations Lead",
+   "role": "Finance",
+   "goal": "ARR, contract dates and termination fees are right to the cent."
+  },
+  "Grace Kim": {
+   "key": "grace",
+   "title": "CRM Administrator",
+   "role": "Admin",
+   "goal": "Migrate legacy data without loss and keep a full audit trail."
+  }
+ }
 }
