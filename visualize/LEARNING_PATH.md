@@ -26,7 +26,7 @@ diagram, the files behind it, and a prompt to try in Claude Code.
 | Level | Folder | Count | Question it answers |
 |---|---|---|---|
 | Unit | `tests/unit` | 71 | Is each rule right? |
-| SIT | `tests/sit` | 8 | Do modules work together? |
+| SIT | `tests/sit` | 10 | Do modules work together? |
 | E2E | `tests/e2e` | 14 | Does a customer's whole journey work? |
 | UAT | `tests/uat` | 9 | Would the business accept it? |
 - **Run:** `python -m qa.build_dashboard`, open `qa/dashboard.html`.
@@ -66,7 +66,16 @@ diagram, the files behind it, and a prompt to try in Claude Code.
 | Parallel streams | Git worktrees, multiple sessions |
 | Operations | Scheduled tasks, MCP connectors |
 
+## Module 7: Click through what the Python built (`prototype/index.html`)
+- The prototype runs the real `crm/` package in your browser with Pyodide, through `prototype/bridge.py`.
+  Every button calls the same service methods the tests call, so every refusal is a real rule with its FR ID.
+- Follow the **Guided path** on its Home page. Switch personas in "Acting as" to feel the role rules
+  (FR-AUD-002), and use the clock buttons + **Run daily jobs** to reach renewals and terminations.
+- Open the **Audit log** afterwards: it is the same log the visualiser replays.
+- **Try:** `Use the dev agent to change the renewal window to 60 days, rebuild the prototype, and show me what changes.`
+
 ## Suggested order
+0. Click through the prototype's Guided path (20 minutes): this is the CRM the rest of the course builds.
 1. Press ▶ Play in the diagram once, end to end (5 minutes).
 2. Modules 1–2 with the code open (1 hour).
 3. Module 3: break and fix a test (30 minutes).

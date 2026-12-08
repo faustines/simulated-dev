@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulated CRM Prototype</title>
+<meta name="claude:search" content="A clickable CRM prototype that runs the project's real Python CRM code in the browser. Create leads, convert them, move opportunities on a kanban board, build CPQ quotes with discounts and approvals, sign contracts, then renew or terminate them, switching between sales, finance and admin personas. Looks like a sales CRM app with a sidebar, record tables and an activity feed.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a shipped sales tool, calm and exact; the rules speak when they refuse something.
+   IDEA: an instrument panel for revenue: every record has a position on its track.
+   PICTURE: the working app itself, sidebar + records + live activity feed of audit entries.
+   COLOUR and TYPE: aluminium ground, black ink, one orange pointer for "current"; Geist + Geist Mono.
+   LAYOUT: top bar (persona, clock), sidebar nav, main view, activity rail; stacks under 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#ffffff,#1c1d20);--ink:light-dark(#111214,#eceef0);
+ --mut:light-dark(#5c6168,#9aa0a8);--line:light-dark(#d5d7db,#2e3035);--soft:light-dark(#f4f5f6,#222428);--acc:#ff4f00;--acc-ink:light-dark(#c23c00,#ff7a3d);
+ --acc-soft:light-dark(#ffe6da,#3a2016);--good:light-dark(#0b7a20,#2fc24a);--bad:light-dark(#c42b2b,#ff6b6b);--warn:light-dark(#8a5a00,#f2b544)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Geist,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;min-height:36px}
+button:hover{border-color:var(--ink)} button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--ink);color:var(--panel);border-color:var(--ink)} button.pri:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+button.sm{padding:3px 9px;min-height:28px;font-size:12px}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,select{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:36px;font-size:14px}
+input[type=checkbox]{min-height:auto}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px}
+.mut{color:var(--mut)} .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-weight:700;font-size:16px;display:flex;gap:8px;align-items:center}
+.brand i{width:12px;height:12px;border-radius:3px;background:var(--acc);display:inline-block}
+.hgroup{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.who{display:flex;gap:8px;align-items:center}
+.av{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--panel);display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:12px;flex:none}
+.clock{font-family:"Geist Mono",monospace;font-weight:500;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.shell{display:grid;grid-template-columns:200px minmax(0,1fr) 300px;gap:0;min-height:calc(100vh - 57px)}
+nav{background:var(--panel);border-right:1px solid var(--line);padding:12px 8px;display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;justify-content:space-between;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
+nav a:hover{background:var(--soft)} nav a.on{background:var(--ink);color:var(--panel)} nav a .ct{font-size:12px;color:var(--mut)} nav a.on .ct{color:inherit;opacity:.7}
+main{padding:18px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:24px;line-height:1.1;margin:0;font-weight:600} h2{font-size:15px;margin:0 0 10px;font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.grid-f label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px} th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--mut);font-weight:500;white-space:nowrap} tr.sel td{background:var(--acc-soft)} tbody tr{cursor:default}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--soft)}
+.scroll{overflow-x:auto}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.pill.acc{border-color:var(--acc);color:var(--acc-ink)} .pill.good{border-color:var(--good);color:var(--good)} .pill.bad{border-color:var(--bad);color:var(--bad)} .pill.warn{border-color:var(--warn);color:var(--warn)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.tile .l{font-size:12px;color:var(--mut)} .tile .v{font-size:clamp(20px,2.4vw,28px);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.path{display:flex;gap:3px;flex-wrap:wrap}
+.path span{flex:1 1 90px;text-align:center;font-size:12px;padding:6px 4px;background:var(--soft);border-radius:4px;color:var(--mut);white-space:nowrap}
+.path span.past{background:light-dark(#d9dbdf,#2a2c31);color:var(--ink)} .path span.now{background:var(--acc);color:#fff;font-weight:600}
+.path span.alt{background:var(--bad);color:#fff}
+.kanban{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:8px;overflow-x:auto;padding-bottom:4px}
+.kcol{background:var(--soft);border-radius:10px;padding:8px;min-height:120px}
+.kcol h3{font-size:12px;margin:0 0 6px;display:flex;justify-content:space-between;color:var(--mut);font-weight:600}
+.kcard{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px;font-size:12px;min-height:auto}
+.kcard.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.kcard b{display:block;font-size:13px;margin-bottom:2px}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 57px);position:sticky;top:57px;overflow:auto}
+.ev{border:1px solid var(--line);border-radius:10px;padding:9px;font-size:12px;animation:in .3s ease-out}
+.ev.no{border-color:var(--bad);background:light-dark(#fff3f3,#2a1616)}
+.ev .t{font-weight:600;font-size:13px;display:flex;gap:6px;align-items:center}
+.ev ul{margin:6px 0 0;padding-left:16px} .ev li{margin:2px 0}
+.ev del{color:var(--bad)} .ev ins{color:var(--good);text-decoration:none}
+@keyframes in{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}
+.fr{font-family:"Geist Mono",monospace;font-size:11px;padding:0 5px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+.tour li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.tour ol{list-style:none;margin:0;padding:0}
+.tick{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.tick.done{background:var(--good);border-color:var(--good);color:#fff}
+pre.doc{background:var(--soft);border-radius:8px;padding:12px;overflow-x:auto;font:12px/1.5 "Geist Mono",monospace;margin:0}
+.loading{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:20}
+.loading .box{width:min(440px,90vw)} .bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin:12px 0}
+.bar span{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.empty{color:var(--mut);padding:18px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:1200px){.shell{grid-template-columns:180px minmax(0,1fr)} aside{grid-column:1/-1;position:static;max-height:none;border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:760px){header{position:static} aside{top:auto} .shell{grid-template-columns:1fr} nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)} nav a{flex:none} .split{grid-template-columns:1fr} main{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="loading" id="loading"><div class="box">
+  <h1>Starting the CRM…</h1>
+  <p class="mut" id="load-msg">Loading the Python runtime (about 10 MB, once).</p>
+  <div class="bar"><span id="load-bar"></span></div>
+  <p class="mut" style="font-size:12px">This prototype runs the project's real <span class="mono">crm/</span> Python package in your browser, so every rule you hit is the same rule the tests check.</p>
+</div></div>
+
+<header>
+  <div class="brand"><i></i>Simulated CRM <span class="mut" style="font-weight:400">prototype</span></div>
+  <div class="hgroup who"><span class="av" id="av">RP</span>
+    <label class="mut" for="persona" style="font-size:12px">Acting as</label><select id="persona" aria-label="Acting as persona" style="max-width:240px"></select></div>
+  <div class="hgroup"><span class="clock" id="today" title="Simulated date">–</span>
+    <button class="sm" data-days="1">+1 day</button><button class="sm" data-days="30">+30 days</button><button class="sm" data-days="90">+90 days</button>
+    <button class="sm pri" id="jobs" title="Renewals, auto-renew, expiries and terminations happen here (FR-REN-001, FR-TERM-004)">Run daily jobs</button></div>
+  <div class="hgroup" style="margin-left:auto"><select id="scenario" aria-label="Load a scenario" style="max-width:220px"><option value="">Start from an empty CRM</option></select>
+    <button class="sm" id="reset">Reset</button></div>
+</header>
+
+<div class="shell">
+  <nav id="nav" aria-label="Sections"></nav>
+  <main id="main"></main>
+  <aside aria-live="polite">
+    <h2 style="margin:0">Activity</h2>
+    <p class="mut" style="margin:0;font-size:12px">Every click calls the Python CRM. Green: what changed (the audit log). Red: the rule that refused it.</p>
+    <div id="feed"></div>
+  </aside>
+</div>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+{
+const PY_FILES = /*__FILES__*/null;
+const REQS = /*__REQS__*/null;
+const PYODIDE_URL = /*__PYODIDE__*/"https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = v => Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const ini = n => String(n).split(" ").map(w=>w[0]).slice(0,2).join("");
+const fr = f => f ? `<span class="fr" title="${esc(REQS[f]||"")}">${esc(f)}</span>` : "";
+let bridge, META, S, persona = "raj", view = "home", sel = {}, lastMigration = null, docCache = {};
+
+// ---------------- boot ----------------
+async function boot(){
+  const bar = $("#load-bar"), msg = $("#load-msg");
+  bar.style.width = "15%";
+  const py = await loadPyodide({indexURL: PYODIDE_URL});
+  bar.style.width = "75%"; msg.textContent = "Loading the CRM package…";
+  for (const [path, src] of Object.entries(PY_FILES)) {
+    const dir = "/app/" + path.split("/").slice(0,-1).join("/");
+    py.FS.mkdirTree(dir); py.FS.writeFile("/app/" + path, src);
+  }
+  py.runPython("import sys; sys.path.insert(0, '/app')");
+  bridge = py.pyimport("prototype.bridge");
+  META = JSON.parse(bridge.meta());
+  S = JSON.parse(bridge.reset(""));
+  bar.style.width = "100%";
+  $("#persona").innerHTML = Object.entries(META.personas).map(([k,p])=>`<option value="${k}">${esc(p.name)} · ${esc(p.title)}</option>`).join("");
+  $("#persona").value = persona;
+  $("#scenario").innerHTML += Object.entries(META.scenarios).map(([k,d])=>`<option value="${k}" title="${esc(d)}">Load: ${esc(k.replaceAll("_"," "))}</option>`).join("");
+  $("#loading").remove();
+  route(); render();
+}
+
+function call(name, args = {}){
+  const out = JSON.parse(bridge.act(name, JSON.stringify(args), persona));
+  S = out.state; log(name, out); render();
+  return out;
+}
+
+// ---------------- activity feed ----------------
+const ACT = {create_lead:"Create lead",lead_status:"Change lead status",convert:"Convert lead",set_amount:"Set amount",advance:"Advance stage",close_lost:"Close lost",
+  create_quote:"Create quote",add_line:"Add line",set_discount:"Set discount",submit:"Submit quote",approve:"Approve quote",reject:"Reject quote",accept:"Customer accepts",
+  expansion:"Add mid-term expansion",renewal_quote:"Create renewal quote",terminate:"Request termination",withdraw:"Withdraw termination",advance_clock:"Move clock",
+  daily_jobs:"Run daily jobs",migrate:"Run legacy migration",set_health:"Update customer health"};
+function hint(out){
+  if (out.kind === "PermissionDenied") {
+    const m = out.error.match(/perform (\S+)/); const a = m ? m[1] : "";
+    const who = a.includes("VPSales") ? "Victor (VP Sales)" : a.includes("approve") ? "Elena (Sales Manager) or Victor" : a.startsWith("termination") ? "Sam (CSM), Fatima or Grace" : a.startsWith("migration") ? "Grace (Admin)" : a.startsWith("quote") ? "Raj (Account Executive)" : a.startsWith("lead") ? "Maya or Raj" : "another persona";
+    return `Switch to ${who} in “Acting as”.`;
+  }
+  return "";
+}
+function log(name, out){
+  const p = META.personas[persona];
+  const ch = (out.changes||[]).slice(0,8).map(e=>{
+    const keys = Object.keys(e.after||{}).slice(0,4);
+    return `<li><b>${esc(e.entity)} ${esc(e.entity_id)}</b> ${esc(e.action.replaceAll("_"," "))}${keys.length?": ":""}${keys.map(k=>`${esc(k)} ${k in (e.before||{})?`<del>${esc(e.before[k])}</del> → `:""}<ins>${esc(e.after[k])}</ins>`).join(", ")} ${fr(e.fr)}</li>`;
+  }).join("");
+  const more = (out.changes||[]).length > 8 ? `<li class="mut">…and ${out.changes.length-8} more in the Audit log</li>` : "";
+  const html = out.ok
+    ? `<div class="ev"><div class="t"><span class="pill good">✓ Done</span>${esc(ACT[name]||name)}</div><div class="mut">${esc(p.name)} · ${esc(S.today)}</div>${ch?`<ul>${ch}${more}</ul>`:'<div class="mut">No records changed.</div>'}</div>`
+    : `<div class="ev no"><div class="t"><span class="pill bad">✕ Refused</span>${esc(ACT[name]||name)}</div><div>${esc(out.error.replace(/^\[[^\]]+\]\s*/,""))}</div>
+       ${out.fr?`<div style="margin-top:4px">${fr(out.fr)} <span class="mut">${esc(REQS[out.fr]||"")}</span></div>`:""}${hint(out)?`<div style="margin-top:4px"><b>${esc(hint(out))}</b></div>`:""}</div>`;
+  $("#feed").insertAdjacentHTML("afterbegin", html);
+  [...$("#feed").children].slice(12).forEach(n=>n.remove());
+}
+
+// ---------------- navigation ----------------
+const VIEWS = [["home","Home"],["leads","Leads"],["opps","Opportunities"],["quotes","Quotes"],["contracts","Contracts"],["renewals","Renewals"],["terminations","Terminations"],["migration","Migration"],["audit","Audit log"]];
+function route(){ const h = location.hash.slice(1); view = VIEWS.some(v=>v[0]===h) ? h : "home"; render(); }
+window.addEventListener("hashchange", route);
+function go(v, extra = {}){ Object.assign(sel, extra); if (location.hash === "#"+v) render(); else location.hash = v; }
+
+const byId = (arr, id) => arr.find(x=>x.id===id);
+const acctName = id => (byId(S.accounts,id)||{}).name || id;
+function counts(){ return {leads:S.leads.length, opps:S.opportunities.filter(o=>!o.stage.startsWith("Closed")).length, quotes:S.quotes.length,
+  contracts:S.contracts.length, renewals:S.opportunities.filter(o=>o.type==="Renewal").length, terminations:S.terminations.length, audit:S.audit_total}; }
+
+function render(){
+  if (!S) return;
+  const p = META.personas[persona];
+  $("#av").textContent = ini(p.name); $("#today").textContent = S.today;
+  const c = counts();
+  $("#nav").innerHTML = VIEWS.map(([k,l])=>`<a href="#${k}" class="${k===view?"on":""}" ${k===view?'aria-current="page"':""}>${l}<span class="ct">${c[k]??""}</span></a>`).join("");
+  $("#main").innerHTML = ({home, leads, opps, quotes, contracts, renewals, terminations, migration, audit})[view]();
+}
+
+// ---------------- views ----------------
+function home(){
+  const k = S.kpis, has = f => S.opportunities.some(f);
+  const steps = [
+    ["Create a lead as Maya (Marketing)", S.leads.length>0, "leads"],
+    ["As Raj: start working the lead, qualify it, then convert it", S.leads.some(l=>l.status==="Converted"), "leads"],
+    ["Move the opportunity to Discovery, enter an estimate, move to Solution", has(o=>["Solution","Proposal","Negotiation","Closed Won"].includes(o.stage)), "opps"],
+    ["Create a quote: 150 × CRM-PRO with a 20% discount, then Submit", S.quotes.some(q=>q.status!=="Draft"), "quotes"],
+    ["Try to approve it as Raj (refused), switch to Elena and approve", S.quotes.some(q=>q.approved_by && q.approved_by!=="auto"), "quotes"],
+    ["Customer accepts → Closed Won, contract and subscriptions created", S.contracts.length>0, "quotes"],
+    ["Jump ahead ~300 days and Run daily jobs: a renewal opportunity appears", has(o=>o.type==="Renewal"), "renewals"],
+    ["As Sam: generate the renewal quote, submit, accept", S.contracts.some(x=>x.status==="Renewed"), "renewals"],
+    ["As Sam: request a termination on another contract; move past the notice period and run jobs", S.churn.length>0, "contracts"],
+    ["As Grace: run the legacy migration and read the reconciliation", !!lastMigration, "migration"],
+  ];
+  const done = steps.filter(s=>s[1]).length;
+  return `<h1>Revenue at a glance</h1>
+  <div class="tiles">${[["ARR",money(k.arr)],["MRR",money(k.mrr)],["Open pipeline",money(k.open_pipeline)],["Weighted pipeline",money(k.expected)],["Win rate",k.win_rate===null?"–":k.win_rate+"%"],["Churned ARR",money(k.churned)]]
+    .map(([l,v])=>`<div class="tile"><div class="l">${l}</div><div class="v">${v}</div></div>`).join("")}</div>
+  <div class="card tour"><h2>Guided path: Lead → Opportunity → Quote → Contract → Renewal → Termination <span class="mut">(${done}/${steps.length})</span></h2>
+   <ol>${steps.map(([t,d,v],i)=>`<li><span class="tick ${d?"done":""}">${d?"✓":i+1}</span><span style="flex:1">${esc(t)}</span><a href="#${v}">Open</a></li>`).join("")}</ol>
+   <p class="mut" style="margin:10px 0 0;font-size:12px">Tip: the scenario menu at the top right loads a finished example of any part of the lifecycle.</p></div>`;
+}
+
+function leads(){
+  const L = S.leads, p = persona;
+  const row = l => {
+    const acts = {New:[["Start working","Working"],["Disqualify","Disqualified"]],Working:[["Qualify","Qualified"],["Disqualify","Disqualified"]],Qualified:[["Convert",null]]}[l.status]||[];
+    return `<tr><td class="mono">${l.id}</td><td><b>${esc(l.first_name)} ${esc(l.last_name)}</b><div class="mut">${esc(l.company)} · ${esc(l.title||"")}</div></td><td>${esc(l.source)}</td>
+      <td><span class="pill ${l.grade==="A"?"acc":""}">${l.score} · ${l.grade}</span></td><td>${esc(l.owner)}</td><td>${esc(l.status)}${l.disqualify_reason?` <span class="mut">(${esc(l.disqualify_reason)})</span>`:""}</td>
+      <td><div class="row">${acts.map(([t,s])=>s==="Disqualified"?`<select class="sm" id="dq-${l.id}" aria-label="Reason">${META.disqualify_reasons.map(r=>`<option>${r}</option>`).join("")}</select><button class="sm" data-a="lead_status" data-id="${l.id}" data-status="Disqualified">${t}</button>`
+        : s ? `<button class="sm pri" data-a="lead_status" data-id="${l.id}" data-status="${s}">${t}</button>` : `<button class="sm pri" data-a="convert" data-id="${l.id}">${t}</button>`).join("")}
+        ${l.converted_opportunity_id?`<a href="#opps" data-opp="${l.converted_opportunity_id}">${l.converted_opportunity_id} →</a>`:""}</div></td></tr>`;
+  };
+  return `<h1>Leads</h1>
+  <form class="card" id="lead-form"><h2>New lead <button type="button" class="sm" id="sample">Fill with a sample</button></h2>
+   <div class="grid-f">
+    <label>First name<input name="first_name"></label><label>Last name *<input name="last_name"></label><label>Company *<input name="company"></label>
+    <label>Email *<input name="email" type="email"></label><label>Title<input name="title" placeholder="e.g. VP Sales"></label><label>Employees<input name="employees" type="number" min="0" value="0"></label>
+    <label>Source<select name="source">${META.sources.map(s=>`<option>${s}</option>`).join("")}</select></label>
+    <label>Region<select name="region">${META.regions.map(s=>`<option>${s}</option>`).join("")}</select></label>
+    <label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" name="has_budget"> Has budget</label>
+   </div><div class="row" style="margin-top:10px"><button class="pri">Create lead</button><span class="mut" style="font-size:12px">Scored 0–100 and routed round-robin to a rep (FR-LEAD-003, 004). Try the same email twice.</span></div></form>
+  <div class="card scroll"><h2>All leads</h2>${L.length?`<table><thead><tr><th>ID</th><th>Lead</th><th>Source</th><th>Score</th><th>Owner</th><th>Status</th><th>Actions</th></tr></thead><tbody>${L.slice().reverse().map(row).join("")}</tbody></table>`:'<div class="empty">No leads yet. Create one above.</div>'}</div>`;
+}
+
+const SAMPLES = [["Jordan","Lee","Northwind Health","VP Revenue Operations",800,"Referral",true],["Kim","Ng","Pioneer Labs","Director of Sales",120,"Event",false],
+  ["Sasha","Brook","Harbor Dental","Office Manager",40,"Web",false],["Mo","Haddad","Atlas Freight","Chief Revenue Officer",4000,"Partner",true],["Ravi","Menon","Cedar Credit Union","Head of Operations",300,"Outbound",true]];
+let sampleN = 0;
+
+function opps(){
+  const O = S.opportunities, stages = META.stages;
+  const cur = byId(O, sel.opp) || O[0];
+  const col = st => { const xs = O.filter(o=>o.stage===st); const tot = xs.reduce((a,o)=>a+Number(o.amount),0);
+    return `<div class="kcol"><h3><span>${st}</span><span>${xs.length}</span></h3>${xs.map(o=>`<button class="kcard ${cur&&o.id===cur.id?"sel":""}" data-opp="${o.id}"><b>${esc(acctName(o.account_id))}</b>${esc(o.type)} · ${money(o.amount)}<div class="mut">${esc(o.owner)} · ${o.probability}%</div></button>`).join("")}<div class="mut" style="font-size:11px">${tot?money(tot):""}</div></div>`; };
+  return `<h1>Opportunities</h1><div class="kanban">${stages.map(col).join("")}</div>${cur?oppDetail(cur):'<div class="empty">No opportunities yet. Convert a qualified lead.</div>'}`;
+}
+function stagePath(o){
+  const open = META.stages.slice(0,6), i = open.indexOf(o.stage);
+  return `<div class="path">${open.map((s,j)=>`<span class="${j<i?"past":j===i?"now":""}">${s}</span>`).join("")}${o.stage==="Closed Lost"?`<span class="alt">Closed Lost · ${esc(o.loss_reason)}</span>`:""}</div>`;
+}
+function oppDetail(o){
+  const open = META.stages.slice(0,5), i = open.indexOf(o.stage), next = i>=0 && i<4 ? open[i+1] : null;
+  const qs = S.quotes.filter(q=>q.opportunity_id===o.id);
+  const closed = o.stage.startsWith("Closed");
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(o.name)} <span class="mono mut">${o.id}</span></h2><span class="pill">${esc(o.type)}</span></div>
+   <p class="mut" style="margin:4px 0 10px">Owner ${esc(o.owner)} · amount ${money(o.amount)} · expected ${money(o.expected)} · close ${esc(o.close_date||"–")}</p>
+   ${stagePath(o)}
+   ${closed?"":`<div class="row" style="margin-top:12px">
+     ${next?`<button class="pri" data-a="advance" data-id="${o.id}" data-stage="${next}">Move to ${next} →</button>`:'<span class="mut">Closed Won happens when the customer accepts the quote.</span>'}
+     <input id="amt" type="number" min="0" step="100" value="${Number(o.amount)||""}" placeholder="Estimate" style="width:130px" aria-label="Amount estimate"><button data-a="set_amount" data-id="${o.id}">Save estimate</button>
+     <select id="lost" aria-label="Loss reason"><option value="">Loss reason…</option>${META.loss_reasons.map(r=>`<option>${r}</option>`).join("")}</select><button data-a="close_lost" data-id="${o.id}">Close lost</button></div>
+   <p class="mut" style="font-size:12px;margin:6px 0 0">Gates (FR-OPP-002): one stage at a time; Solution needs an estimate; Proposal needs a quote; Negotiation needs it approved.</p>`}
+   <h2 style="margin-top:14px">Quotes</h2>
+   ${qs.length?`<table><thead><tr><th>Quote</th><th>Status</th><th>Term</th><th class="num">TCV</th><th></th></tr></thead><tbody>${qs.map(q=>`<tr><td class="mono">${q.number}${q.is_primary?' <span class="pill acc">primary</span>':""}</td><td>${esc(q.status)}</td><td>${q.term_months} mo</td><td class="num">${money(q.net_total)}</td><td><a href="#quotes" data-quote="${q.id}">Open →</a></td></tr>`).join("")}</tbody></table>`:'<p class="mut">No quotes yet.</p>'}
+   ${closed?"":o.type==="Renewal"?`<div class="row" style="margin-top:8px"><label class="mut" for="upl">Uplift %</label><input id="upl" type="number" value="5" step="0.5" style="width:80px"><button class="pri" data-a="renewal_quote" data-id="${o.id}">Generate renewal quote</button></div>`
+     :`<div class="row" style="margin-top:8px"><select id="term" aria-label="Term">${META.terms.map(t=>`<option value="${t}">${t} months</option>`).join("")}</select><label class="row" style="gap:4px"><input type="checkbox" id="ar"> auto-renew</label><button class="pri" data-a="create_quote" data-id="${o.id}">New quote</button></div>`}</div>`;
+}
+
+function quotes(){
+  const Q = S.quotes, q = byId(Q, sel.quote) || Q[Q.length-1];
+  const list = Q.length ? `<div class="card scroll"><table><thead><tr><th>Quote</th><th>Account</th><th>Status</th><th class="num">TCV</th></tr></thead><tbody>${Q.slice().reverse().map(x=>{const o=byId(S.opportunities,x.opportunity_id)||{};return `<tr class="click ${q&&x.id===q.id?"sel":""}" data-quote="${x.id}"><td class="mono">${x.number}</td><td>${esc(acctName(o.account_id))}</td><td>${esc(x.status)}</td><td class="num">${money(x.net_total)}</td></tr>`}).join("")}</tbody></table></div>` : "";
+  return `<h1>Quotes (CPQ)</h1>${q?quoteBuilder(q):'<div class="empty">No quotes yet. Open an opportunity and press “New quote”.</div>'}${list}`;
+}
+function quoteBuilder(q){
+  const o = byId(S.opportunities, q.opportunity_id)||{};
+  const flow = ["Draft","In Approval","Approved","Accepted"], i = flow.indexOf(q.status);
+  const editable = ["Draft","In Approval","Approved","Rejected"].includes(q.status);
+  const pc = v => Number(v) ? Number(v)+"%" : "–";
+  const lines = q.lines.map(l=>`<tr><td class="mono">${l.sku}${l.bundle_parent?`<div class="mut">from ${l.bundle_parent}</div>`:""}</td><td class="num">${l.quantity}</td><td class="num">${money(l.list_price)}</td>
+     <td class="num">${pc(l.tier_discount_pct)}</td><td class="num">${pc(l.bundle_discount_pct)}</td><td class="num">${pc(l.term_discount_pct)}</td>
+     <td class="num">${editable&&!l.fixed_price?`<input type="number" min="0" max="60" step="1" value="${Number(l.rep_discount_pct)}" style="width:66px" id="dsc-${l.line_no}" aria-label="Rep discount %"><button class="sm" data-a="set_discount" data-line="${l.line_no}">Set</button>`:pc(l.rep_discount_pct)}</td>
+     <td class="num">${money(l.unit_net)}</td><td class="num">${money(l.total)}</td></tr>`).join("");
+  const appr = q.required_approver_role ? `Needs <b>${q.required_approver_role}</b> approval` : q.approved_by ? `Approved by <b>${esc(q.approved_by)}</b>` : "";
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${q.number} · ${esc(acctName(o.account_id))}</h2>
+     <span class="mut">${q.term_months}-month term · expires ${q.expires_on}${q.is_primary?"":" · not primary"}</span></div>
+   <div class="path" style="margin:10px 0">${flow.map((s,j)=>`<span class="${j<i?"past":j===i?"now":""}">${s}</span>`).join("")}${["Rejected","Expired"].includes(q.status)?`<span class="alt">${q.status}</span>`:""}</div>
+   <div class="scroll"><table><thead><tr><th>SKU</th><th class="num">Qty</th><th class="num">List / yr</th><th class="num">Volume</th><th class="num">Bundle</th><th class="num">Multi-year</th><th class="num">Rep discount</th><th class="num">Unit net</th><th class="num">Total</th></tr></thead>
+     <tbody>${lines||'<tr><td colspan="9" class="mut">No lines yet. Add one below.</td></tr>'}</tbody></table></div>
+   ${editable?`<div class="row" style="margin-top:10px"><select id="sku" aria-label="Product">${META.catalog.map(p=>`<option value="${p.sku}">${p.sku} · ${esc(p.name)}${p.active?"":" (inactive)"}${p.model==="bundle"?"":` · ${money(p.list_price)}`}</option>`).join("")}</select>
+     <input id="qty" type="number" min="1" value="100" style="width:90px" aria-label="Quantity"><input id="disc" type="number" min="0" max="60" value="0" style="width:80px" aria-label="Discount %"><span class="mut">%</span>
+     <button data-a="add_line">Add line</button></div>
+     <p class="mut" style="font-size:12px;margin:6px 0 0">Volume tiers 100+ −10%, 500+ −20% · bundle −10% · 24/36 months −5% · rep discount ≤15% auto, ≤30% manager, ≤50% VP, above 50% refused.</p>`:""}
+   <div class="tiles" style="margin-top:12px">${[["List total",q.list_total],["Discount",q.discount_total],["ACV",q.acv],["One-time",q.one_time_total],["TCV",q.net_total]].map(([l,v])=>`<div class="tile"><div class="l">${l}</div><div class="v" style="font-size:20px">${money(v)}</div></div>`).join("")}</div>
+   <div class="row" style="margin-top:12px">${appr?`<span>${appr}</span>`:""}
+     ${q.status==="Draft"?`<button class="pri" data-a="submit">Submit for approval</button>`:""}
+     ${q.status==="In Approval"?`<button class="pri" data-a="approve">Approve</button><button data-a="reject">Reject</button>`:""}
+     ${q.status==="Approved"?`<label class="mut" for="start">Start</label><input id="start" type="date" value="${S.today}"><button class="pri" data-a="accept">Customer accepts</button>`:""}
+     <button data-doc="${q.id}">${docCache[q.id]?"Hide":"Show"} quote document</button></div>
+   ${docCache[q.id]?`<pre class="doc" style="margin-top:10px">${esc(bridge.render_quote(q.id))}</pre>`:""}</div>`;
+}
+
+function contracts(){
+  const K = S.contracts, k = byId(K, sel.contract) || K[0];
+  if (!K.length) return `<h1>Contracts</h1><div class="empty">No contracts yet. A customer-accepted quote creates one; or load legacy customers on the Migration page.</div>`;
+  const subs = S.subscriptions.filter(s=>s.contract_id===k.id), assets = S.assets.filter(a=>a.contract_id===k.id);
+  const acc = byId(S.accounts, k.account_id)||{}, risk = acc.risk||[0,"Low"];
+  const st = k.status==="Active"?"good":["Terminated","Expired"].includes(k.status)?"bad":"warn";
+  return `<h1>Contracts</h1><div class="card scroll"><table><thead><tr><th>Contract</th><th>Account</th><th>Start</th><th>End</th><th class="num">Days left</th><th>Status</th><th class="num">ARR</th><th>Auto-renew</th></tr></thead><tbody>${K.map(x=>`<tr class="click ${x.id===k.id?"sel":""}" data-contract="${x.id}"><td class="mono">${x.id}${x.external_id?`<div class="mut">${x.external_id}</div>`:""}</td><td>${esc(acctName(x.account_id))}</td><td>${x.start}</td><td>${x.end}</td><td class="num">${x.days_left}</td><td>${esc(x.status)}</td><td class="num">${money(x.arr)}</td><td>${x.auto_renew?"Yes":"No"}</td></tr>`).join("")}</tbody></table></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${k.id} · ${esc(acc.name||"")}</h2><span class="pill ${st}">${esc(k.status)}</span></div>
+   <p class="mut" style="margin:4px 0 10px">${k.start} → ${k.end} · ${k.term_months} months · notice ${k.notice_days} days · value ${money(k.total_value)}${k.renewal_opportunity_id?` · renewal <a href="#opps" data-opp="${k.renewal_opportunity_id}">${k.renewal_opportunity_id}</a>`:""}</p>
+   <div class="split"><div><h2>Subscriptions</h2><table><thead><tr><th>SKU</th><th class="num">Qty</th><th class="num">Annual</th><th>Dates</th><th>Status</th></tr></thead><tbody>${subs.map(s=>`<tr><td class="mono">${s.sku}</td><td class="num">${s.quantity}</td><td class="num">${money(s.annual_price)}</td><td class="mut">${s.start} → ${s.end}</td><td>${esc(s.status)}</td></tr>`).join("")||'<tr><td colspan="5" class="mut">None</td></tr>'}</tbody></table>
+     ${assets.length?`<p class="mut" style="font-size:12px">One-time: ${assets.map(a=>`${a.sku} ${money(a.amount)}`).join(", ")} (not ARR)</p>`:""}</div>
+    <div><h2>Customer health <span class="pill ${risk[1]==="High"?"bad":risk[1]==="Medium"?"warn":"good"}">${risk[1]} risk · ${risk[0]}</span></h2>
+     <div class="grid-f"><label>Usage %<input id="h-u" type="number" value="${acc.usage_pct}"></label><label>Open P1 tickets<input id="h-p" type="number" value="${acc.open_p1_tickets}"></label><label>NPS<input id="h-n" type="number" value="${acc.nps}"></label></div>
+     <button class="sm" style="margin-top:6px" data-a="set_health" data-acc="${acc.id}">Update health</button></div></div>
+   ${k.status==="Active"?`<div class="split" style="margin-top:12px"><div><h2>Mid-term expansion</h2><div class="row"><select id="x-sku" aria-label="Product">${META.catalog.filter(p=>p.model==="subscription").map(p=>`<option>${p.sku}</option>`).join("")}</select><input id="x-qty" type="number" value="20" style="width:80px" aria-label="Quantity"><input id="x-start" type="date" value="${S.today}" aria-label="Start"><button data-a="expansion">Add</button></div><p class="mut" style="font-size:12px">Co-terms to ${k.end}; charge is prorated (FR-CPQ-007).</p></div>
+     <div><h2>Termination request</h2><div class="row"><select id="t-reason" aria-label="Reason">${META.term_reasons.map(r=>`<option>${r}</option>`).join("")}</select><input id="t-date" type="date" value="${S.today}" aria-label="Requested date"><button data-a="terminate">Request</button></div><p class="mut" style="font-size:12px">${k.notice_days}-day notice; 50% fee on the remaining value (FR-TERM-002, 003). CSM, Finance or Admin only.</p></div></div>`:""}</div>`;
+}
+
+function renewals(){
+  const R = S.opportunities.filter(o=>o.type==="Renewal");
+  const soon = S.contracts.filter(k=>k.status==="Active" && k.days_left<=120);
+  return `<h1>Renewals</h1>
+  <div class="card"><h2>Contracts ending in the next 120 days</h2>${soon.length?`<table><thead><tr><th>Contract</th><th>Account</th><th>End</th><th class="num">Days left</th><th>Renewal opportunity</th></tr></thead><tbody>${soon.map(k=>`<tr><td class="mono">${k.id}</td><td>${esc(acctName(k.account_id))}</td><td>${k.end}</td><td class="num">${k.days_left}</td><td>${k.renewal_opportunity_id?`<a href="#opps" data-opp="${k.renewal_opportunity_id}">${k.renewal_opportunity_id}</a>`:'<span class="pill warn">none yet: run daily jobs inside 90 days</span>'}</td></tr>`).join("")}</tbody></table>`:'<div class="empty">Nothing ending soon. Use “+90 days” to move time forward.</div>'}</div>
+  <div class="card"><h2>Renewal opportunities</h2>${R.length?`<table><thead><tr><th>Opportunity</th><th>Account</th><th>Stage</th><th class="num">Amount</th><th>Risk</th><th></th></tr></thead><tbody>${R.map(o=>{const a=byId(S.accounts,o.account_id)||{};const r=a.risk||[0,"Low"];return `<tr><td class="mono">${o.id}</td><td>${esc(a.name)}</td><td>${esc(o.stage)}</td><td class="num">${money(o.amount)}</td><td><span class="pill ${r[1]==="High"?"bad":r[1]==="Medium"?"warn":"good"}">${r[1]}</span></td><td><a href="#opps" data-opp="${o.id}">Open →</a></td></tr>`}).join("")}</tbody></table>`:'<div class="empty">None yet. The daily job creates them 90 days before a contract ends (FR-REN-001).</div>'}</div>`;
+}
+
+function terminations(){
+  const T = S.terminations;
+  const churn = S.churn.reduce((m,c)=>(m[c.reason]=(m[c.reason]||0)+Number(c.arr),m),{});
+  return `<h1>Terminations</h1><div class="card scroll">${T.length?`<table><thead><tr><th>ID</th><th>Contract</th><th>Reason</th><th>Requested</th><th>Effective</th><th class="num">Remaining</th><th class="num">Fee</th><th class="num">Credit</th><th>Status</th><th></th></tr></thead><tbody>${T.map(t=>`<tr><td class="mono">${t.id}</td><td>${t.contract_id}</td><td>${esc(t.reason)}</td><td>${t.requested_on}<div class="mut">asked ${t.requested_date}</div></td><td>${t.effective_date}</td><td class="num">${money(t.remaining_value)}</td><td class="num">${money(t.fee)}</td><td class="num">${money(t.credit)}</td><td>${esc(t.status)}</td><td>${t.status==="Pending"?`<button class="sm" data-a="withdraw" data-id="${t.id}">Customer saved: withdraw</button>`:""}</td></tr>`).join("")}</tbody></table>`:'<div class="empty">No terminations. Request one from a contract.</div>'}</div>
+   ${S.tasks.length?`<div class="card"><h2>Retention tasks (FR-TERM-006)</h2>${S.tasks.map(t=>`<div>${t.status==="Done"?"✓":"○"} ${esc(t.subject)} · <span class="mut">${esc(t.owner)}</span></div>`).join("")}</div>`:""}
+   <div class="card"><h2>Churned ARR by reason</h2>${Object.keys(churn).length?Object.entries(churn).map(([r,v])=>`<div class="row" style="justify-content:space-between"><span>${esc(r)}</span><span class="num">${money(v)}</span></div>`).join(""):'<span class="mut">No churn yet.</span>'}</div>`;
+}
+
+function migration(){
+  const r = lastMigration;
+  return `<h1>Legacy data migration</h1><div class="card"><p style="margin-top:0">Loads 5 accounts, 6 contacts, 6 contracts and 9 subscriptions from the legacy CRM, including 4 bad rows. Only an Admin (Grace) may run it (FR-AUD-002). Run it twice to see idempotency (FR-MIG-004).</p>
+   <div class="row"><label class="row" style="gap:6px"><input type="checkbox" id="mask"> Mask personal data (as in QA/UAT)</label><button class="pri" data-a="migrate">Run migration</button></div></div>
+   ${r?`<div class="card"><h2>Reconciliation ${r.balanced?'<span class="pill good">✓ balanced</span>':'<span class="pill bad">✕ not balanced</span>'}</h2>
+     <table><thead><tr><th>Entity</th><th class="num">Source</th><th class="num">Inserted</th><th class="num">Skipped</th><th class="num">Rejected</th></tr></thead><tbody>${Object.entries(r.entities).map(([e,x])=>`<tr><td>${e}</td><td class="num">${x.source}</td><td class="num">${x.inserted}</td><td class="num">${x.skipped}</td><td class="num">${x.rejected}</td></tr>`).join("")}</tbody></table>
+     <p>ARR: legacy ${money(r.valid_source_arr)} · loaded ${money(r.loaded_arr)}</p>
+     ${r.errors.length?`<h2>Rejected rows</h2><table><tbody>${r.errors.map(e=>`<tr><td>${e.entity}</td><td class="mono">${e.row}</td><td>${esc(e.reason)}</td></tr>`).join("")}</tbody></table>`:""}</div>`:""}`;
+}
+
+function audit(){
+  const f = (sel.auditFilter||"").toLowerCase();
+  const rows = S.audit.slice().reverse().filter(e=>!f || [e.entity_id,e.fr,e.entity,e.actor,e.action].join(" ").toLowerCase().includes(f));
+  return `<h1>Audit log</h1><div class="card"><div class="row"><input id="af" placeholder="Filter by record, FR, person…" value="${esc(sel.auditFilter||"")}" style="flex:1;max-width:360px" aria-label="Filter"><span class="mut">${S.audit_total} entries (latest 300 shown) · append-only (FR-AUD-001)</span></div>
+   <div class="scroll" style="margin-top:8px"><table><thead><tr><th class="num">#</th><th>Date</th><th>Who</th><th>Record</th><th>Action</th><th>Change</th><th>FR</th></tr></thead><tbody>${rows.slice(0,200).map(e=>`<tr><td class="num">${e.seq}</td><td class="mono">${e.on}</td><td>${esc(e.actor)}</td><td class="mono">${e.entity} ${e.entity_id}</td><td>${esc(e.action)}</td><td style="font-size:12px">${Object.keys(e.after||{}).map(k=>`${esc(k)}: ${k in (e.before||{})?`${esc(e.before[k])} → `:""}<b>${esc(e.after[k])}</b>`).join("<br>")}</td><td>${fr(e.fr)}</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+
+// ---------------- events ----------------
+const v = id => (document.getElementById(id)||{}).value;
+document.addEventListener("click", e => {
+  const t = e.target;
+  const link = t.closest("[data-opp],[data-quote],[data-contract]");
+  if (link && !t.closest("[data-a]")) {
+    if (link.dataset.opp) { sel.opp = link.dataset.opp; if (view!=="opps") { e.preventDefault(); go("opps"); } else render(); return; }
+    if (link.dataset.quote) { sel.quote = link.dataset.quote; if (view!=="quotes") { e.preventDefault(); go("quotes"); } else render(); return; }
+    if (link.dataset.contract) { sel.contract = link.dataset.contract; render(); return; }
+  }
+  const d = t.closest("[data-doc]"); if (d) { docCache[d.dataset.doc] = !docCache[d.dataset.doc]; render(); return; }
+  if (t.closest("#sample")) { const s = SAMPLES[sampleN++ % SAMPLES.length], f = $("#lead-form");
+    [["first_name",s[0]],["last_name",s[1]],["company",s[2]],["title",s[3]],["employees",s[4]],["source",s[5]]].forEach(([k,x])=>f.elements[k].value=x);
+    f.elements.email.value = `${s[0]}.${s[1]}@${s[2].split(" ")[0]}.example`.toLowerCase(); f.elements.has_budget.checked = s[6]; f.elements.region.value = "NA"; return; }
+  const days = t.closest("[data-days]"); if (days) { call("advance_clock", {days: +days.dataset.days}); return; }
+  const b = t.closest("[data-a]"); if (!b) return;
+  const a = b.dataset.a, id = b.dataset.id, q = sel.quote || (S.quotes[S.quotes.length-1]||{}).id, k = sel.contract || (S.contracts[0]||{}).id;
+  const args = {
+    lead_status: () => ({id, status: b.dataset.status, reason: b.dataset.status==="Disqualified" ? v("dq-"+id) : null}),
+    convert: () => ({id}), advance: () => ({id, stage: b.dataset.stage}), set_amount: () => ({id, amount: v("amt")||0}),
+    close_lost: () => ({id, reason: v("lost")}), create_quote: () => ({opp: id, term: +v("term"), auto_renew: $("#ar")?.checked}),
+    renewal_quote: () => ({opp: id, uplift: v("upl")}), add_line: () => ({quote: q, sku: v("sku"), qty: v("qty"), discount: v("disc")||0}),
+    set_discount: () => ({quote: q, line: b.dataset.line, discount: v("dsc-"+b.dataset.line)}), submit: () => ({quote: q}), approve: () => ({quote: q}),
+    reject: () => ({quote: q, comment: "Discount too deep"}), accept: () => ({quote: q, start: v("start")}),
+    expansion: () => ({contract: k, sku: v("x-sku"), qty: v("x-qty"), start: v("x-start")}), terminate: () => ({contract: k, reason: v("t-reason"), date: v("t-date")}),
+    withdraw: () => ({id}), migrate: () => ({mask: $("#mask")?.checked}), set_health: () => ({account: b.dataset.acc, usage: v("h-u"), p1: v("h-p"), nps: v("h-n")}),
+  }[a]();
+  const out = call(a, args);
+  if (!out.ok) return;
+  if (a==="convert") { sel.opp = out.result[2].id; }
+  if (a==="create_quote" || a==="renewal_quote") { sel.quote = out.result.id; go("quotes"); }
+  if (a==="accept") { sel.contract = out.result.id; }
+  if (a==="migrate") { lastMigration = out.result; render(); }
+});
+document.addEventListener("submit", e => { if (e.target.id !== "lead-form") return; e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target)); f.has_budget = !!f.has_budget; call("create_lead", f); });
+document.addEventListener("input", e => { if (e.target.id === "af") { sel.auditFilter = e.target.value; const pos = e.target.selectionStart; render(); const n = $("#af"); n.focus(); n.setSelectionRange(pos,pos); } });
+$("#persona").addEventListener("change", e => { persona = e.target.value; render(); });
+$("#jobs").addEventListener("click", () => call("daily_jobs"));
+$("#reset").addEventListener("click", () => { S = JSON.parse(bridge.reset($("#scenario").value)); sel = {}; lastMigration = null; docCache = {}; $("#feed").innerHTML = ""; render(); });
+$("#scenario").addEventListener("change", () => $("#reset").click());
+
+boot().catch(err => { $("#load-msg").textContent = "Could not start Python in this browser: " + err.message; });
+}
+</script>
+</body>
+</html>

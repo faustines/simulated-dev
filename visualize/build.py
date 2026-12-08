@@ -40,6 +40,12 @@ LEARNING = [
 <tr><td>Parallel work</td><td><b>Worktrees</b> / multiple sessions</td><td>A hot fix while a feature is in QA</td></tr>
 <tr><td>Operations</td><td><b>Scheduled tasks</b> and <b>MCP connectors</b></td><td>Run the monitor daily; post results to chat or docs</td></tr>
 </tbody></table>"""},
+    {"title": "Click through the CRM itself", "html": """
+<p>Open <code>prototype/index.html</code>. It runs the project's real <code>crm/</code> Python package in your browser, so you can do by hand what the scenarios here did automatically:</p>
+<ol><li>As Maya, create a lead (try the same email twice).</li><li>As Raj, qualify, convert, and build a quote with a 20% discount. Try to approve it yourself.</li>
+<li>Switch to Elena to approve, then accept the quote.</li><li>Move the clock forward and press <b>Run daily jobs</b> to create the renewal.</li>
+<li>As Sam, renew or terminate; as Grace, run the migration.</li></ol>
+<p>The Activity panel shows each audit entry, or the requirement that refused the action.</p>"""},
     {"title": "Glossary", "html": """
 <ul>
 <li><b>FR</b>: functional requirement, e.g. FR-REN-001.</li>

@@ -42,6 +42,7 @@ qa/                QA dashboard generator + generated dashboard.html
 production/        Live-data monitor, migration reconciliation, hot-fix log, runbook
 environments/      Per-environment config + sign-off records
 visualize/         Interactive diagram builder + LEARNING_PATH.md
+prototype/         Clickable CRM prototype: runs crm/ in the browser (Pyodide) via bridge.py
 .claude/agents/    Sub-agent definitions (orchestrator, functional, dev, qa, production)
 ```
 
@@ -55,6 +56,7 @@ python -m simulation.pipeline             # run the dev→qa→uat→prod simula
 python -m qa.build_dashboard              # runs tests, writes qa/dashboard.html
 python -m production.monitor              # scans simulated live data, writes production/monitor_report.json
 python -m visualize.build                 # writes visualize/index.html from the latest run
+python -m prototype.build                 # writes prototype/index.html (embeds crm/ for the browser)
 ```
 
 ## 4. Conventions
@@ -94,5 +96,5 @@ any of them directly ("use the qa agent to …").
 
 - Traceability matrix (`requirements/traceability.md`) has code + test for every FR.
 - `python -m pytest` green, `qa/dashboard.html` regenerated.
-- `simulation/run.json` regenerated and `visualize/index.html` rebuilt.
+- `simulation/run.json` regenerated, `visualize/index.html` and `prototype/index.html` rebuilt.
 - Sign-off files in `environments/` updated with date, approver persona and test counts.

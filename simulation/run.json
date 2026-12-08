@@ -1,6 +1,6 @@
 {
  "generated_for": "2026-03-02",
- "commit": "d9579dd",
+ "commit": "80e1027",
  "environments": {
   "DEV": {
    "branch": "development",
@@ -480,7 +480,7 @@
       "name": "test_FR_LEAD_001_missing_required_field_is_rejected[last_name]",
       "file": "tests.unit.test_leads",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-LEAD-001"
       ],
@@ -500,7 +500,7 @@
       "name": "test_FR_LEAD_001_missing_required_field_is_rejected[email]",
       "file": "tests.unit.test_leads",
       "outcome": "passed",
-      "time": 0.004,
+      "time": 0.005,
       "frs": [
        "FR-LEAD-001"
       ],
@@ -650,7 +650,7 @@
       "name": "test_FR_OPP_002_solution_needs_amount_and_proposal_needs_quote",
       "file": "tests.unit.test_opportunities_cpq",
       "outcome": "passed",
-      "time": 0.001,
+      "time": 0.0,
       "frs": [
        "FR-OPP-002"
       ],
@@ -940,7 +940,7 @@
       "name": "test_FR_QUOTE_004_expired_quote_cannot_be_accepted",
       "file": "tests.unit.test_quotes_contracts",
       "outcome": "passed",
-      "time": 0.001,
+      "time": 0.0,
       "frs": [
        "FR-QUOTE-004"
       ],
@@ -950,7 +950,7 @@
       "name": "test_FR_QUOTE_005_accept_requires_approved_primary",
       "file": "tests.unit.test_quotes_contracts",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-QUOTE-005"
       ],
@@ -1000,7 +1000,7 @@
       "name": "test_FR_CON_004_expansion_is_prorated_and_co_termed",
       "file": "tests.unit.test_quotes_contracts",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-CON-004"
       ],
@@ -1010,7 +1010,7 @@
       "name": "test_FR_REN_001_renewal_opportunity_created_90_days_before_end",
       "file": "tests.unit.test_renewal_termination_audit_migration",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-REN-001"
       ],
@@ -1150,7 +1150,7 @@
       "name": "test_FR_MIG_002_migration_reconciles_and_rejects_bad_rows",
       "file": "tests.unit.test_renewal_termination_audit_migration",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.003,
       "frs": [
        "FR-MIG-002"
       ],
@@ -1160,7 +1160,7 @@
       "name": "test_FR_MIG_003_masking_outside_production",
       "file": "tests.unit.test_renewal_termination_audit_migration",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-MIG-003"
       ],
@@ -1170,7 +1170,7 @@
       "name": "test_FR_MIG_004_second_run_inserts_nothing",
       "file": "tests.unit.test_renewal_termination_audit_migration",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-MIG-004"
       ],
@@ -1845,7 +1845,7 @@
     "from": "DEV",
     "to": "QA",
     "rule": "ok",
-    "commit": "d9579dd",
+    "commit": "80e1027",
     "data_source": "synthetic seed + scenarios (masked)",
     "mask_pii": true
    },
@@ -1858,16 +1858,18 @@
    "id": "qa-02",
    "env": "QA",
    "key": "tests-sit",
-   "title": "SIT tests: 8/8 passed",
+   "title": "SIT tests: 10/10 passed",
    "agent": "qa",
    "status": "pass",
-   "summary": "8 passed, 0 failed, 0 skipped; proves 8 requirements.",
+   "summary": "10 passed, 0 failed, 0 skipped; proves 10 requirements.",
    "frs": [
     "FR-AUD-001",
+    "FR-AUD-002",
     "FR-CON-001",
     "FR-MIG-002",
     "FR-OPP-002",
     "FR-QUOTE-002",
+    "FR-REN-001",
     "FR-REN-003",
     "FR-REN-006",
     "FR-TERM-004"
@@ -1879,8 +1881,8 @@
    "tests": {
     "level": "sit",
     "available": true,
-    "total": 8,
-    "passed": 8,
+    "total": 10,
+    "passed": 10,
     "failed": 0,
     "skipped": 0,
     "tests": [
@@ -1918,7 +1920,7 @@
       "name": "test_FR_REN_003_renewal_quote_mirrors_active_subscriptions_after_expansion",
       "file": "tests.sit.test_integration",
       "outcome": "passed",
-      "time": 0.001,
+      "time": 0.0,
       "frs": [
        "FR-REN-003"
       ],
@@ -1948,7 +1950,7 @@
       "name": "test_FR_MIG_002_migrated_contracts_feed_renewal_job",
       "file": "tests.sit.test_integration",
       "outcome": "passed",
-      "time": 0.001,
+      "time": 0.0,
       "frs": [
        "FR-MIG-002"
       ],
@@ -1958,9 +1960,29 @@
       "name": "test_FR_AUD_001_audit_filters_by_entity",
       "file": "tests.sit.test_integration",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-AUD-001"
+      ],
+      "message": ""
+     },
+     {
+      "name": "test_FR_AUD_002_prototype_enforces_roles_and_reports_fr",
+      "file": "tests.sit.test_prototype_bridge",
+      "outcome": "passed",
+      "time": 0.003,
+      "frs": [
+       "FR-AUD-002"
+      ],
+      "message": ""
+     },
+     {
+      "name": "test_FR_REN_001_prototype_clock_and_daily_job",
+      "file": "tests.sit.test_prototype_bridge",
+      "outcome": "passed",
+      "time": 0.001,
+      "frs": [
+       "FR-REN-001"
       ],
       "message": ""
      }
@@ -2000,7 +2022,7 @@
       "name": "test_FR_AUD_001_every_scenario_runs_without_defects[new_business_manager_approval]",
       "file": "tests.e2e.test_lifecycle",
       "outcome": "passed",
-      "time": 0.002,
+      "time": 0.001,
       "frs": [
        "FR-AUD-001"
       ],
@@ -6379,7 +6401,7 @@
     "from": "QA",
     "to": "UAT",
     "rule": "ok",
-    "commit": "d9579dd",
+    "commit": "80e1027",
     "data_source": "masked copy of legacy data + persona scenarios",
     "mask_pii": true
    },
@@ -11580,7 +11602,7 @@
       "name": "test_persona_accepts[FR_MIG_002_grace]",
       "file": "tests.uat.test_personas",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-MIG-002"
       ],
@@ -11627,7 +11649,7 @@
     "from": "UAT",
     "to": "PROD",
     "rule": "ok",
-    "commit": "d9579dd",
+    "commit": "80e1027",
     "data_source": "legacy data migrated",
     "mask_pii": false
    },
