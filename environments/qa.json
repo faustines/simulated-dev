@@ -1,0 +1,33 @@
+{
+  "environment": "QA",
+  "branch": "qa",
+  "promoted_from": "testing",
+  "build_commit": "0f2c13e",
+  "date": "2026-12-08",
+  "approver": "qa agent",
+  "gate": "unit + SIT + E2E green; 100% FR coverage",
+  "results": {
+    "unit": {
+      "total": 71,
+      "passed": 71,
+      "failed": 0
+    },
+    "sit": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "e2e": {
+      "total": 14,
+      "passed": 14,
+      "failed": 0
+    },
+    "uat": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0
+    }
+  },
+  "fr_coverage_pct": 100.0,
+  "decision": "GO"
+}
