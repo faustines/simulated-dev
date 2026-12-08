@@ -1,6 +1,6 @@
 {
  "generated_for": "2026-03-02",
- "commit": "0790ff2",
+ "commit": "13cbf03",
  "environments": {
   "DEV": {
    "branch": "development",
@@ -500,7 +500,7 @@
       "name": "test_FR_LEAD_001_missing_required_field_is_rejected[email]",
       "file": "tests.unit.test_leads",
       "outcome": "passed",
-      "time": 0.003,
+      "time": 0.004,
       "frs": [
        "FR-LEAD-001"
       ],
@@ -860,7 +860,7 @@
       "name": "test_FR_CPQ_005_only_12_24_36_month_terms",
       "file": "tests.unit.test_opportunities_cpq",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-CPQ-005"
       ],
@@ -1845,7 +1845,7 @@
     "from": "DEV",
     "to": "QA",
     "rule": "ok",
-    "commit": "0790ff2",
+    "commit": "13cbf03",
     "data_source": "synthetic seed + scenarios (masked)",
     "mask_pii": true
    },
@@ -1908,7 +1908,7 @@
       "name": "test_FR_CON_001_quote_acceptance_creates_contract_subscriptions_assets",
       "file": "tests.sit.test_integration",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-CON-001"
       ],
@@ -1918,7 +1918,7 @@
       "name": "test_FR_REN_003_renewal_quote_mirrors_active_subscriptions_after_expansion",
       "file": "tests.sit.test_integration",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-REN-003"
       ],
@@ -1928,7 +1928,7 @@
       "name": "test_FR_TERM_004_termination_closes_open_renewal_as_churn",
       "file": "tests.sit.test_integration",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-TERM-004"
       ],
@@ -1938,7 +1938,7 @@
       "name": "test_FR_REN_006_terminated_contract_is_not_auto_renewed",
       "file": "tests.sit.test_integration",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-REN-006"
       ],
@@ -1958,7 +1958,7 @@
       "name": "test_FR_AUD_001_audit_filters_by_entity",
       "file": "tests.sit.test_integration",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-AUD-001"
       ],
@@ -2070,7 +2070,7 @@
       "name": "test_FR_AUD_001_every_scenario_runs_without_defects[termination_with_fee]",
       "file": "tests.e2e.test_lifecycle",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-AUD-001"
       ],
@@ -2101,7 +2101,7 @@
       "name": "test_FR_REN_005_contract_to_renewal",
       "file": "tests.e2e.test_lifecycle",
       "outcome": "passed",
-      "time": 0.0,
+      "time": 0.001,
       "frs": [
        "FR-REN-005"
       ],
@@ -6379,7 +6379,7 @@
     "from": "QA",
     "to": "UAT",
     "rule": "ok",
-    "commit": "0790ff2",
+    "commit": "13cbf03",
     "data_source": "masked copy of legacy data + persona scenarios",
     "mask_pii": true
    },
@@ -11627,7 +11627,7 @@
     "from": "UAT",
     "to": "PROD",
     "rule": "ok",
-    "commit": "0790ff2",
+    "commit": "13cbf03",
     "data_source": "legacy data migrated",
     "mask_pii": false
    },
@@ -12393,13 +12393,73 @@
   {
    "id": "prod-05",
    "env": "PROD",
-   "key": "monitor",
-   "title": "Production monitor",
+   "key": "monitor-1",
+   "title": "Monitor run #1: 2 finding(s)",
    "agent": "production",
-   "status": "pending",
-   "summary": "The monitor arrives with the production branch.",
-   "frs": [],
-   "details": {},
+   "status": "fail",
+   "summary": "Live checks against business rules and migration integrity.",
+   "frs": [
+    "FR-REN-001"
+   ],
+   "details": {
+    "date": "2026-03-02",
+    "env": "PROD",
+    "kpis": {
+     "arr": "481768.00",
+     "mrr": "40147.33",
+     "open_pipeline": "0.00",
+     "expected_pipeline": "0.00",
+     "win_rate_pct": 100.0,
+     "arr_renewing_next_90d": "61000.00",
+     "churned_arr": "0.00",
+     "active_contracts": 5,
+     "audit_entries": 40
+    },
+    "findings": [
+     {
+      "id": "MON-REN-001",
+      "fr": "FR-REN-001",
+      "severity": "high",
+      "check": "Active contracts within 90 days of end with no renewal opportunity",
+      "count": 2,
+      "records": [
+       "K-0002",
+       "K-0004"
+      ]
+     },
+     {
+      "id": "MON-DQ-001",
+      "fr": "FR-REN-001",
+      "severity": "low",
+      "check": "Migrated accounts with no CSM (renewals fall back to account owner)",
+      "count": 1,
+      "records": [
+       "A-0003"
+      ]
+     }
+    ],
+    "incidents": [
+     {
+      "id": "MON-REN-001",
+      "fr": "FR-REN-001",
+      "severity": "high",
+      "check": "Active contracts within 90 days of end with no renewal opportunity",
+      "count": 2,
+      "records": [
+       "K-0002",
+       "K-0004"
+      ]
+     }
+    ],
+    "checks_run": [
+     "MON-REN-001",
+     "MON-REN-006",
+     "MON-CPQ-003",
+     "MON-TERM-002",
+     "MON-MIG-002",
+     "MON-DQ-001"
+    ]
+   },
    "audit": [],
    "scenarios": [],
    "git": "",
@@ -12407,6 +12467,147 @@
   },
   {
    "id": "prod-06",
+   "env": "PROD",
+   "key": "hotfix",
+   "title": "Hot fix INC-001: schedule the daily renewal/termination job",
+   "agent": "production",
+   "status": "pass",
+   "summary": "Migrated contracts never got renewal opportunities because the daily job was not scheduled at cutover. Fix: add the job to the cutover runbook, run it, add a regression test.",
+   "frs": [
+    "FR-REN-001",
+    "FR-REN-006"
+   ],
+   "details": {
+    "job_result": {
+     "terminations": [],
+     "renewals": {
+      "created": [
+       "O-0002",
+       "O-0003"
+      ],
+      "auto_renewed": [],
+      "expired": []
+     }
+    },
+    "incident": "INC-001",
+    "regression_test": "tests/e2e/test_lifecycle.py::test_FR_REN_001_cutover_runs_daily_job"
+   },
+   "audit": [
+    {
+     "seq": 41,
+     "on": "2026-03-02",
+     "actor": "system-job",
+     "entity": "Opportunity",
+     "entity_id": "O-0002",
+     "action": "created",
+     "before": {},
+     "after": {
+      "stage": "Prospecting",
+      "type": "Renewal",
+      "amount": "38850.00"
+     },
+     "fr": "FR-OPP-001"
+    },
+    {
+     "seq": 42,
+     "on": "2026-03-02",
+     "actor": "system-job",
+     "entity": "Contract",
+     "entity_id": "K-0002",
+     "action": "renewal_opportunity",
+     "before": {},
+     "after": {
+      "renewal_opportunity_id": "O-0002",
+      "arr": "37000.00"
+     },
+     "fr": "FR-REN-001"
+    },
+    {
+     "seq": 43,
+     "on": "2026-03-02",
+     "actor": "system-job",
+     "entity": "Opportunity",
+     "entity_id": "O-0003",
+     "action": "created",
+     "before": {},
+     "after": {
+      "stage": "Prospecting",
+      "type": "Renewal",
+      "amount": "25200.00"
+     },
+     "fr": "FR-OPP-001"
+    },
+    {
+     "seq": 44,
+     "on": "2026-03-02",
+     "actor": "system-job",
+     "entity": "Contract",
+     "entity_id": "K-0004",
+     "action": "renewal_opportunity",
+     "before": {},
+     "after": {
+      "renewal_opportunity_id": "O-0003",
+      "arr": "24000.00"
+     },
+     "fr": "FR-REN-001"
+    }
+   ],
+   "scenarios": [],
+   "git": "git checkout -b hotfix/INC-001 production && \u2026 && git checkout production && git merge hotfix/INC-001 && git checkout development && git merge production",
+   "tests": null
+  },
+  {
+   "id": "prod-07",
+   "env": "PROD",
+   "key": "monitor-2",
+   "title": "Monitor run #2: 0 incident(s)",
+   "agent": "production",
+   "status": "pass",
+   "summary": "Re-check after the hot fix.",
+   "frs": [],
+   "details": {
+    "date": "2026-03-02",
+    "env": "PROD",
+    "kpis": {
+     "arr": "481768.00",
+     "mrr": "40147.33",
+     "open_pipeline": "64050.00",
+     "expected_pipeline": "6405.00",
+     "win_rate_pct": 100.0,
+     "arr_renewing_next_90d": "61000.00",
+     "churned_arr": "0.00",
+     "active_contracts": 5,
+     "audit_entries": 44
+    },
+    "findings": [
+     {
+      "id": "MON-DQ-001",
+      "fr": "FR-REN-001",
+      "severity": "low",
+      "check": "Migrated accounts with no CSM (renewals fall back to account owner)",
+      "count": 1,
+      "records": [
+       "A-0003"
+      ]
+     }
+    ],
+    "incidents": [],
+    "checks_run": [
+     "MON-REN-001",
+     "MON-REN-006",
+     "MON-CPQ-003",
+     "MON-TERM-002",
+     "MON-MIG-002",
+     "MON-DQ-001"
+    ]
+   },
+   "audit": [],
+   "scenarios": [],
+   "git": "",
+   "tests": null
+  },
+  {
+   "id": "prod-08",
    "env": "PROD",
    "key": "gate",
    "title": "Production steady state",

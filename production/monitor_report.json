@@ -1,0 +1,36 @@
+{
+  "date": "2026-03-02",
+  "env": "PROD",
+  "kpis": {
+    "arr": "481768.00",
+    "mrr": "40147.33",
+    "open_pipeline": "64050.00",
+    "expected_pipeline": "6405.00",
+    "win_rate_pct": 100.0,
+    "arr_renewing_next_90d": "61000.00",
+    "churned_arr": "0.00",
+    "active_contracts": 5,
+    "audit_entries": 44
+  },
+  "findings": [
+    {
+      "id": "MON-DQ-001",
+      "fr": "FR-REN-001",
+      "severity": "low",
+      "check": "Migrated accounts with no CSM (renewals fall back to account owner)",
+      "count": 1,
+      "records": [
+        "A-0003"
+      ]
+    }
+  ],
+  "incidents": [],
+  "checks_run": [
+    "MON-REN-001",
+    "MON-REN-006",
+    "MON-CPQ-003",
+    "MON-TERM-002",
+    "MON-MIG-002",
+    "MON-DQ-001"
+  ]
+}

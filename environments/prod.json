@@ -1,0 +1,34 @@
+{
+  "environment": "PROD",
+  "branch": "production",
+  "promoted_from": "uat",
+  "date": "2026-03-02 (simulated go-live)",
+  "approvers": [
+    "production agent",
+    "orchestrator"
+  ],
+  "gate": "migration reconciled; monitor clean",
+  "migration": "balanced; 4 legacy rows rejected to error list; idempotent re-run inserted 0",
+  "incidents": [
+    {
+      "id": "INC-001",
+      "status": "Fixed",
+      "log": "production/hotfix_log.md"
+    }
+  ],
+  "monitor_after_fix": {
+    "incidents": 0,
+    "kpis": {
+      "arr": "481768.00",
+      "mrr": "40147.33",
+      "open_pipeline": "64050.00",
+      "expected_pipeline": "6405.00",
+      "win_rate_pct": 100.0,
+      "arr_renewing_next_90d": "61000.00",
+      "churned_arr": "0.00",
+      "active_contracts": 5,
+      "audit_entries": 44
+    }
+  },
+  "decision": "LIVE"
+}
