@@ -1,0 +1,97 @@
+{
+  "environment": "UAT",
+  "branch": "uat",
+  "promoted_from": "qa",
+  "build_commit": "9224de3",
+  "date": "2026-12-08",
+  "data": "masked copy of legacy data (FR-MIG-003)",
+  "gate": "every persona accepts their scenario",
+  "personas": [
+    {
+      "persona": "Maya Chen",
+      "role": "Marketing",
+      "verdict": "Accepted",
+      "checks": [
+        "PASS FR-LEAD-003: A VP referral from an 800-person company is graded A",
+        "PASS FR-LEAD-004: The lead lands with a named NA rep, not a queue",
+        "PASS FR-LEAD-002: Re-submitting the same email (different case) is blocked"
+      ]
+    },
+    {
+      "persona": "Raj Patel",
+      "role": "SalesRep",
+      "verdict": "Accepted",
+      "checks": [
+        "PASS FR-LEAD-006: Converting gives me an account, contact and opportunity",
+        "PASS FR-CPQ-002: 150 seats gets the volume price 540.00 before my discount",
+        "PASS FR-QUOTE-006: The quote document shows quote number and total",
+        "PASS FR-QUOTE-005: Signing closes the deal and creates the contract"
+      ]
+    },
+    {
+      "persona": "Ana Souza",
+      "role": "SalesRep",
+      "verdict": "Accepted",
+      "checks": [
+        "PASS FR-LEAD-004: Four NA leads are split two and two"
+      ]
+    },
+    {
+      "persona": "Elena Rossi",
+      "role": "SalesManager",
+      "verdict": "Accepted",
+      "checks": [
+        "PASS FR-CPQ-003: A 20% discount waits for me",
+        "PASS FR-AUD-002: Reps cannot approve their own discounts",
+        "PASS FR-CPQ-003: 10% is auto-approved and never reaches me",
+        "PASS FR-OPP-002: Opportunities cannot skip stages without an estimate"
+      ]
+    },
+    {
+      "persona": "Victor Osei",
+      "role": "VPSales",
+      "verdict": "Accepted",
+      "checks": [
+        "PASS FR-CPQ-003: 35% discount comes to me, not the manager",
+        "PASS FR-CPQ-003: No one can go past 50%",
+        "PASS FR-OPP-004: Lost deals count in the win rate with a reason"
+      ]
+    },
+    {
+      "persona": "Sam Rivera",
+      "role": "CSM",
+      "verdict": "Accepted",
+      "checks": [
+        "PASS FR-REN-001: Renewal opportunity appears 90 days out and is mine",
+        "PASS FR-REN-002: The job never creates a duplicate renewal",
+        "PASS FR-REN-004: Low usage + P1 ticket + low NPS shows High risk",
+        "PASS FR-TERM-006: I can save a leaving customer before the effective date"
+      ]
+    },
+    {
+      "persona": "Fatima Al-Sayed",
+      "role": "Finance",
+      "verdict": "Accepted",
+      "checks": [
+        "PASS FR-TERM-003: Fee is 50% of remaining value and fee + credit = remaining",
+        "PASS FR-TERM-002: Notice period is enforced",
+        "PASS FR-TERM-005: Churned ARR is reported",
+        "PASS FR-CPQ-007: Mid-term add-on is prorated to the cent"
+      ]
+    },
+    {
+      "persona": "Grace Kim",
+      "role": "Admin",
+      "verdict": "Accepted",
+      "checks": [
+        "PASS FR-MIG-002: Migration reconciles counts and ARR",
+        "PASS FR-MIG-002: Bad legacy rows are listed, not silently dropped",
+        "PASS FR-MIG-003: No real email or phone in UAT",
+        "PASS FR-MIG-004: Re-running inserts nothing",
+        "PASS FR-AUD-001: Every migrated record is in the audit log",
+        "PASS FR-AUD-002: Only admins can run migration"
+      ]
+    }
+  ],
+  "decision": "GO"
+}
