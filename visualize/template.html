@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM Release Pipeline — Interactive Simulation</title>
+<meta name="claude:search" content="An interactive release pipeline diagram for a simulated CRM, showing one build moving through requirements, development, QA, UAT and production. Click each step to see tests, scenarios, audit trails, an SDLC lesson and a prompt to try; press Play to animate the release. Also a learning path for the software development lifecycle.">
+<style>
+.viz-root{color-scheme:light;--surface-1:#fff;--page:#f9f9f9;--text-primary:#191919;--text-secondary:#666;--grid:#e7e7e7;
+ --accent:#257de0;--accent-soft:#cce3fd;--good:#0aac23;--good-text:#006c10;--warning:#fbb315;--critical:#dc3c3d;
+ --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--code:#f3f3f3}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-1:#191919;--page:#0b0b0b;
+ --text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--accent:#338ced;--accent-soft:#0e3d7e;--good-text:#0aac23;
+ --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--code:#232323}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-1:#191919;--page:#0b0b0b;--text-primary:#efefef;--text-secondary:#9c9c9c;
+ --grid:#303030;--accent:#338ced;--accent-soft:#0e3d7e;--good-text:#0aac23;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--code:#232323}
+*{box-sizing:border-box} body{margin:0}
+.viz-root{background:var(--page);color:var(--text-primary);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:18px 24px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+h1{font-size:20px;margin:0} .sub{color:var(--text-secondary);margin:2px 0 0;font-size:13px}
+.controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button{font:inherit;color:inherit;background:var(--surface-1);border:1px solid var(--grid);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)} button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"],.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tabs{display:flex;gap:6px;padding:0 24px 10px}
+.lifecycle{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 24px 12px;font-size:12px}
+.lc{padding:4px 10px;border-radius:999px;border:1px solid var(--grid);background:var(--surface-1);color:var(--text-secondary);transition:all .2s}
+.lc.on{border-color:var(--accent);background:var(--accent-soft);color:var(--text-primary);font-weight:600}
+.lc-arrow{color:var(--text-secondary)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,420px);gap:16px;padding:0 24px 24px}
+@media (max-width:1000px){main{grid-template-columns:1fr}}
+.board{display:grid;grid-template-columns:repeat(5,minmax(124px,1fr));gap:20px;overflow-x:auto;padding-bottom:6px;position:relative}
+.col{background:var(--surface-1);border:1px solid var(--grid);border-radius:12px;padding:8px;position:relative;min-width:0}
+.col:not(:last-child)::after{content:"➜";position:absolute;right:-17px;top:22px;color:var(--text-secondary);font-size:14px}
+.col h2{font-size:13px;margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px}
+.col .branch{font:11px ui-monospace,Menlo,monospace;color:var(--text-secondary);margin:2px 0}
+.col .data{font-size:11px;color:var(--text-secondary);margin-bottom:8px;min-height:28px}
+.node{display:block;width:100%;text-align:left;margin:0 0 6px;padding:7px 8px;border-radius:8px;font-size:12px;line-height:1.3;
+ border:1px solid var(--grid);border-left:4px solid var(--grid);background:var(--surface-1);position:relative}
+.node.pass{border-left-color:var(--good)} .node.fail{border-left-color:var(--critical)} .node.warn,.node.pending{border-left-color:var(--warning)}
+.node.sel{outline:2px solid var(--accent);outline-offset:1px;background:var(--accent-soft)}
+.node.dim{opacity:.35}
+.node .meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:4px;gap:4px}
+.agent{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--text-secondary);margin:10px 0 0}
+.badge{display:inline-flex;gap:3px;align-items:center;padding:0 7px;border-radius:999px;font-size:11px;border:1px solid;white-space:nowrap;line-height:18px}
+.badge.pass{color:var(--good-text);border-color:var(--good)} .badge.fail{color:var(--critical);border-color:var(--critical)}
+.badge.warn,.badge.pending{color:var(--text-primary);border-color:var(--warning)} .badge.info,.badge.ok{color:var(--text-secondary);border-color:var(--grid)}
+.badge.blocked{color:var(--text-primary);border-color:var(--accent)} .badge.defect{color:var(--critical);border-color:var(--critical)}
+.panel{background:var(--surface-1);border:1px solid var(--grid);border-radius:12px;padding:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.panel h3{margin:4px 0 6px;font-size:17px} .panel h4{margin:16px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-secondary)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;font-size:12px} .kv dt{color:var(--text-secondary)} .kv dd{margin:0;word-break:break-word}
+.box{border-radius:10px;padding:10px 12px;margin:8px 0;border:1px solid var(--grid)}
+.box.learn{border-left:4px solid var(--s1)} .box.claude{border-left:4px solid var(--s5)}
+.box .label{font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em}
+.try{display:flex;gap:6px;align-items:flex-start;margin-top:6px} .try code{flex:1}
+code,pre{font:12px/1.4 ui-monospace,Menlo,monospace;background:var(--code);border-radius:6px} code{padding:2px 5px} pre{padding:8px;overflow:auto;margin:4px 0;white-space:pre-wrap}
+.chip{display:inline-block;font:11px ui-monospace,Menlo,monospace;padding:1px 6px;margin:2px;border:1px solid var(--grid);border-radius:6px;cursor:help}
+table{width:100%;border-collapse:collapse;font-size:12px} th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--text-secondary);font-weight:500;white-space:nowrap}
+details{border:1px solid var(--grid);border-radius:8px;margin:6px 0;padding:6px 8px} summary{cursor:pointer;font-weight:600;font-size:13px}
+.step{border-top:1px solid var(--grid);padding:6px 0} .step:first-of-type{border-top:0}
+.step-h{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap} .step-n{color:var(--text-secondary);font-size:11px;min-width:18px}
+.muted{color:var(--text-secondary);font-size:12px}
+.diff del{color:var(--critical);text-decoration:line-through} .diff ins{color:var(--good-text);text-decoration:none}
+.progress{height:4px;background:var(--grid);border-radius:4px;overflow:hidden;margin:0 24px 12px}
+.progress span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.learning{padding:0 24px 24px;display:none} .learning.on{display:block}
+.lp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.lp-card{background:var(--surface-1);border:1px solid var(--grid);border-radius:12px;padding:14px}
+.lp-card h3{margin:0 0 6px;font-size:15px} .lp-card ol,.lp-card ul{margin:6px 0;padding-left:20px}
+#tip{position:fixed;pointer-events:none;background:var(--text-primary);color:var(--surface-1);padding:4px 8px;border-radius:6px;font-size:12px;display:none;max-width:320px;z-index:10}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <div>
+    <h1>CRM release pipeline: interactive simulation</h1>
+    <p class="sub" id="sub"></p>
+  </div>
+  <div class="controls">
+    <button id="prev" title="Previous step (←)">◀ Prev</button>
+    <button id="play" aria-pressed="false" title="Play the release (space)">▶ Play release</button>
+    <button id="next" title="Next step (→)">Next ▶</button>
+  </div>
+</header>
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-tab="pipeline">Pipeline</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="learning">Learning path</button>
+</div>
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+<section id="pipeline">
+  <div class="lifecycle" id="lifecycle" aria-label="CRM lifecycle areas touched by the selected step"></div>
+  <main>
+    <div>
+      <div class="board" id="board"></div>
+      <div class="legend" id="legend"></div>
+      <p class="muted">Click any step. Left border and badge show the result: ✓ Pass, ✕ Fail, ! Pending/Warning. Arrows are promotions between environments (branches).</p>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </main>
+</section>
+
+<section class="learning" id="learning">
+  <div class="lp-grid" id="lp"></div>
+</section>
+<div id="tip" role="tooltip"></div>
+</div>
+
+<script>
+const RUN = /*__DATA__*/null;
+const ENVS = ["REQ","DEV","QA","UAT","PROD"];
+const ENV_NAME = {REQ:"Requirements",DEV:"Development",QA:"QA",UAT:"UAT",PROD:"Production"};
+const ENV_BRANCH = {REQ:"requirements",DEV:"development",QA:"testing → qa",UAT:"uat",PROD:"production"};
+const AGENTS = {functional:"--s1",dev:"--s2",qa:"--s3",production:"--s4",orchestrator:"--s5"};
+const AREAS = [["LEAD","Lead"],["OPP","Opportunity"],["CPQ","CPQ"],["QUOTE","Quote"],["CON","Contract"],["REN","Renewal"],["TERM","Termination"],["AUD","Audit"],["MIG","Migration"]];
+const ICON = {pass:"✓",fail:"✕",warn:"!",pending:"!",ok:"✓",blocked:"⛔",defect:"✕",info:"i"};
+const LABEL = {pass:"Pass",fail:"Fail",warn:"Warning",pending:"Pending",ok:"OK",blocked:"Refused as designed",defect:"Defect",info:"Info"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const badge = st => `<span class="badge ${st}"><span aria-hidden="true">${ICON[st]||""}</span> ${LABEL[st]||esc(st)}</span>`;
+const frChip = fr => `<span class="chip" data-tip="${esc(fr + ": " + (RUN.requirements[fr]||""))}">${esc(fr)}</span>`;
+const steps = RUN.steps;
+let current = 0, timer = null;
+
+$("#sub").textContent = `${steps.length} simulated steps · ${Object.keys(RUN.requirements).length} requirements · build ${RUN.commit} · simulated go-live ${RUN.generated_for}`;
+
+// lifecycle strip
+$("#lifecycle").innerHTML = AREAS.map(([k,l],i)=>`${i&&i<7?'<span class="lc-arrow" aria-hidden="true">→</span>':''}<span class="lc" data-area="${k}">${l}</span>`).join("");
+
+// board
+$("#board").innerHTML = ENVS.map(env => {
+  const s = steps.filter(x => x.env === env);
+  const gate = s.find(x => x.key === "gate") || s[s.length-1];
+  const meta = RUN.environments[env] || {};
+  return `<div class="col"><h2>${ENV_NAME[env]} ${gate?badge(gate.status):""}</h2>
+   <div class="branch">${ENV_BRANCH[env]}</div><div class="data">${esc(meta.data||"FRs, acceptance criteria")}</div>
+   ${s.map(x => `<button class="node ${x.status}" data-i="${steps.indexOf(x)}" aria-label="${esc(x.title)}">${esc(x.title)}
+     <span class="meta"><span class="agent"><span class="dot" style="background:var(${AGENTS[x.agent]})"></span>${x.agent}</span>${badge(x.status)}</span></button>`).join("")}
+  </div>`}).join("");
+$("#legend").innerHTML = "Agents: " + Object.entries(AGENTS).map(([a,v])=>`<span class="agent"><span class="dot" style="background:var(${v})"></span>${a}</span>`).join("");
+
+const short = v => typeof v === "object" && v !== null ? (Array.isArray(v) && v.every(x=>typeof x!=="object") ? v.join(", ") : JSON.stringify(v)) : v;
+function renderValue(v, depth=0){
+  if (v === null || v === undefined) return '<span class="muted">—</span>';
+  if (Array.isArray(v)) {
+    if (!v.length) return '<span class="muted">none</span>';
+    if (typeof v[0] !== "object") return esc(v.join(", "));
+    const cols = [...new Set(v.flatMap(o=>Object.keys(o)))];
+    return `<table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${
+      v.map(o=>`<tr>${cols.map(c=>`<td>${typeof o[c]==="boolean"?badge(o[c]?"pass":"fail"):esc(short(o[c]))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  }
+  if (typeof v === "object") {
+    if (depth > 1) return `<code>${esc(JSON.stringify(v))}</code>`;
+    return `<dl class="kv">${Object.entries(v).map(([k,x])=>`<dt>${esc(k)}</dt><dd>${renderValue(x, depth+1)}</dd>`).join("")}</dl>`;
+  }
+  return esc(v);
+}
+function auditTable(rows){
+  if (!rows || !rows.length) return '<p class="muted">No data changed in this step.</p>';
+  return `<table><thead><tr><th>#</th><th>Actor</th><th>Record</th><th>Action</th><th>Change</th><th>FR</th></tr></thead><tbody>${
+    rows.map(a=>{const keys=[...new Set([...Object.keys(a.before||{}),...Object.keys(a.after||{})])];
+      const diff=keys.map(k=>`<div class="diff">${esc(k)}: ${k in (a.before||{})?`<del>${esc(a.before[k])}</del> `:""}<ins>${esc((a.after||{})[k])}</ins></div>`).join("");
+      return `<tr><td>${a.seq}</td><td>${esc(a.actor)}</td><td>${esc(a.entity)} ${esc(a.entity_id)}</td><td>${esc(a.action)}</td><td>${diff}</td><td>${a.fr?frChip(a.fr):""}</td></tr>`}).join("")}</tbody></table>`;
+}
+function scenarioHtml(sc){
+  return `<details><summary>${esc(sc.name.replaceAll("_"," "))} ${badge(sc.passed?"pass":"fail")}</summary>
+   <p class="muted">${esc(sc.doc)}</p>
+   ${sc.steps.map(st=>`<div class="step"><div class="step-h"><span class="step-n">${st.n}</span><b>${esc(st.title)}</b> ${badge(st.outcome)}</div>
+     <div class="muted">${esc(st.on)} · ${esc(st.actor)}</div>${st.note?`<div>${esc(st.note)}</div>`:""}
+     <div>${st.frs.map(frChip).join("")}</div>
+     ${Object.keys(st.data||{}).length?`<dl class="kv">${Object.entries(st.data).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:""}
+     <details><summary>Audit trail (${st.audit.length})</summary>${auditTable(st.audit)}</details></div>`).join("")}</details>`;
+}
+function testsHtml(t){
+  if (!t || !t.tests) return "";
+  return `<h4>Tests (${t.passed}/${t.total} passed)</h4><details><summary>Show ${t.total} tests</summary><table><thead><tr><th>Test</th><th>FRs</th><th>Result</th></tr></thead><tbody>${
+    t.tests.map(x=>`<tr><td><code>${esc(x.name)}</code></td><td>${x.frs.map(frChip).join("")}</td><td>${badge(x.outcome==="passed"?"pass":"fail")}</td></tr>`).join("")}</tbody></table></details>`;
+}
+function select(i, scroll=true){
+  current = Math.max(0, Math.min(steps.length-1, i));
+  const s = steps[current], L = s.lesson || {};
+  document.querySelectorAll(".node").forEach(n => { const j=+n.dataset.i; n.classList.toggle("sel", j===current); n.classList.toggle("dim", timer && j>current); });
+  const node = document.querySelector(`.node[data-i="${current}"]`);
+  if (scroll && node) node.scrollIntoView({block:"nearest", inline:"nearest", behavior:"smooth"});
+  const areas = new Set(s.frs.map(f=>f.split("-")[1]));
+  (s.scenarios||[]).forEach(sc=>sc.steps.forEach(st=>st.frs.forEach(f=>areas.add(f.split("-")[1]))));
+  document.querySelectorAll(".lc").forEach(e=>e.classList.toggle("on", areas.has(e.dataset.area)));
+  $("#bar").style.width = ((current+1)/steps.length*100)+"%";
+  const details = Object.entries(s.details||{});
+  $("#panel").innerHTML = `
+    <div class="muted">Step ${current+1} of ${steps.length} · ${ENV_NAME[s.env]} · <code>${esc(ENV_BRANCH[s.env])}</code></div>
+    <h3>${esc(s.title)}</h3>
+    <div>${badge(s.status)} <span class="agent"><span class="dot" style="background:var(${AGENTS[s.agent]})"></span>${s.agent} agent</span></div>
+    <p>${esc(s.summary)}</p>
+    ${L.concept?`<div class="box learn"><div class="label">SDLC concept: ${esc(L.concept)}</div><div>${esc(L.learn)}</div></div>
+    <div class="box claude"><div class="label">How Claude Code helps</div><div>${esc(L.claude)}</div>
+      <div class="try"><code>${esc(L.try)}</code><button class="copy" data-copy="${esc(L.try)}" title="Copy prompt">Copy</button></div></div>`:""}
+    ${s.git?`<h4>Command</h4><pre>${esc(s.git)}</pre>`:""}
+    ${s.frs.length?`<h4>Requirements touched (${s.frs.length})</h4><div>${s.frs.map(frChip).join("")}</div>`:""}
+    ${details.length?`<h4>What happened</h4><dl class="kv">${details.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${renderValue(v)}</dd>`).join("")}</dl>`:""}
+    ${testsHtml(s.tests)}
+    ${(s.scenarios||[]).length?`<h4>Simulated scenarios (${s.scenarios.length}): open one to replay each step</h4>${s.scenarios.map(scenarioHtml).join("")}`:""}
+    ${s.audit && s.audit.length?`<h4>Audit trail</h4>${auditTable(s.audit)}`:""}`;
+  if (location.hash !== "#"+s.id) history.replaceState(null,"","#"+s.id);
+}
+function play(){
+  if (timer){ clearInterval(timer); timer=null; $("#play").setAttribute("aria-pressed","false"); $("#play").textContent="▶ Play release"; select(current,false); return; }
+  if (current >= steps.length-1) current = -1;
+  $("#play").setAttribute("aria-pressed","true"); $("#play").textContent="⏸ Pause";
+  timer = setInterval(()=>{ if (current>=steps.length-1){ play(); return; } select(current+1); }, 2200);
+  select(current+1);
+}
+document.addEventListener("click", e => {
+  const n = e.target.closest(".node"); if (n){ if (timer) play(); select(+n.dataset.i); if (matchMedia("(max-width:1000px)").matches) $("#panel").scrollIntoView({behavior:"smooth", block:"start"}); }
+  const c = e.target.closest(".copy"); if (c){ Promise.resolve(navigator.clipboard?.writeText(c.dataset.copy)).then(()=>{c.textContent="Copied";},()=>{c.textContent="Select the text to copy";}).finally(()=>setTimeout(()=>c.textContent="Copy",1500)); }
+  const t = e.target.closest(".tab"); if (t){ document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected", x===t));
+    $("#pipeline").style.display = t.dataset.tab==="pipeline"?"":"none"; $("#learning").classList.toggle("on", t.dataset.tab==="learning"); }
+});
+$("#prev").onclick = () => select(current-1); $("#next").onclick = () => select(current+1); $("#play").onclick = play;
+document.addEventListener("keydown", e => { if (e.target.closest("input,textarea")) return;
+  if (e.key==="ArrowRight") select(current+1); else if (e.key==="ArrowLeft") select(current-1); else if (e.key===" "){ e.preventDefault(); play(); } });
+const tip = $("#tip");
+document.addEventListener("mouseover", e => { const el=e.target.closest("[data-tip]"); if(!el) return; tip.textContent=el.dataset.tip; tip.style.display="block"; });
+document.addEventListener("mousemove", e => { tip.style.left=(e.clientX+12)+"px"; tip.style.top=(e.clientY+12)+"px"; });
+document.addEventListener("mouseout", e => { if (e.target.closest("[data-tip]")) tip.style.display="none"; });
+
+// learning path
+const seen = new Set();
+const lessons = steps.filter(s=>s.lesson && s.lesson.concept && !seen.has(s.lesson.concept) && seen.add(s.lesson.concept));
+$("#lp").innerHTML = RUN.learning.map(card=>`<div class="lp-card"><h3>${esc(card.title)}</h3>${card.html}</div>`).join("") +
+  `<div class="lp-card" style="grid-column:1/-1"><h3>Every SDLC concept in this run, in order</h3><table><thead><tr><th>#</th><th>Concept</th><th>Where</th><th>What to notice</th><th>Prompt to try</th></tr></thead><tbody>${
+   lessons.map((s,i)=>`<tr><td>${i+1}</td><td><b>${esc(s.lesson.concept)}</b></td><td><a href="#${s.id}" data-goto="${steps.indexOf(s)}">${ENV_NAME[s.env]}: ${esc(s.title)}</a></td><td>${esc(s.lesson.learn)}</td><td><code>${esc(s.lesson.try)}</code></td></tr>`).join("")}</tbody></table></div>`;
+document.addEventListener("click", e => { const g=e.target.closest("[data-goto]"); if(!g) return; e.preventDefault(); document.querySelector('.tab[data-tab="pipeline"]').click(); select(+g.dataset.goto); });
+
+const start = steps.findIndex(s => "#"+s.id === location.hash);
+select(start >= 0 ? start : 0, false);
+</script>
+</body>
+</html>
